@@ -7,7 +7,7 @@
     --borde: #E2E8F0; 
 }
 
-*  { box-sizing: border-box; }
+* { box-sizing: border-box; }
 body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--gris-fondo); margin: 0; color: var(--texto); }
 
 /* Navbar */ 
@@ -49,7 +49,7 @@ h1, h2, h3 { color: var(--guinda); }
 .checkbox-group { display: flex; align-items: center; gap: 10px; }
 
 /* Grid de Productos */ 
-.filters { margin-bottom: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;} 
+.filters { margin-bottom: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; } 
 .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; } 
 .product-card { background: var(--blanco); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; } 
 .product-img { height: 180px; background-color: var(--gris-fondo); display: flex; align-items: center; justify-content: center; font-size: 3rem; object-fit: cover; width: 100%; } 
@@ -58,3 +58,9 @@ h1, h2, h3 { color: var(--guinda); }
 .badge { background: var(--gris-fondo); color: var(--guinda); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 1rem; align-self: flex-start; } 
 .stock { font-weight: bold; color: #2e7d32; } 
 .product-footer { margin-top: auto; padding-top: 1rem; }
+
+/* Modal de Compra */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 1rem; }
+.modal-card { background: var(--blanco); border-radius: 12px; padding: 1.75rem; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.modal-close { background: transparent; border: none; font-size: 1.25rem; cursor: pointer; color: #666; }
