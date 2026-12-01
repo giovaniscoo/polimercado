@@ -203,4 +203,4 @@
 
 ## Ejercicio 2.3: Álgebra Relacional del Proyecto Asignado (`Seismic_Data_Geosciences`)
 
-*(Pendiente de integrar por Integrante 2: 3 consultas del sistema asignado con su árbol de operadores y análisis del operador que realiza el trabajo pesado).*
+*Agreguen aqui el ejercicio 2.3*
