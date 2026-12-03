@@ -1,0 +1,51 @@
+group: PoliMercado_Normalizado
+
+escuela = {
+  id_escuela:number, nombre:string
+  1, 'ESCOM'
+  2, 'UPIITA'
+}
+
+categoria = {
+  id_categoria:number, nombre:string
+  1, 'Comida'
+  2, 'Electrónica'
+}
+
+cliente = {
+  id_cliente:number, nombre:string, telefono_whatsapp:string, id_escuela:number
+  1, 'Carlo Pérez', '5511223344', 1
+  2, 'Prof. Hurtado', '5599887766', 1
+}
+
+estudiante = {
+  id_cliente:number, boleta:string, carrera:string
+  1, '2024630820', 'ISC'
+}
+
+docente_administrativo = {
+  id_cliente:number, num_empleado:string, departamento:string
+  2, 'EMP-1042', 'Ciencias de la Computación'
+}
+
+producto = {
+  id_producto:number, id_vendedor:number, id_escuela:number, id_categoria:number, nombre:string, precio_costo:number, precio_venta:number, stock_disponible:number, es_global:number, imagen_url:string, creado_en:string
+  1, 1, 1, 1, 'Chilaquiles verdes', 25.00, 45.00, 10, 0, null, '2026-12-01T03:55:13.641507+00:00'
+  2, 1, 1, 2, 'Arduino Uno R3', 150.00, 220.00, 5, 0, null, '2026-12-01T03:55:13.641507+00:00'
+}
+
+compra = {
+  id_compra:number, fecha_hora:string, monto_total:number, estado_pago:string, metodo_pago:string, id_cliente:number
+  1, '2026-12-01T03:55:13.643676', 45.00, 'Pagado', 'Efectivo', 2
+}
+
+detalle_compra = {
+  id_compra:number, num_renglon:number, id_producto:number, cantidad:number, precio_unitario:number
+  1, 1, 1, 1, 45.00
+}
+
+factura = {
+  folio_fiscal:string, rfc:string, id_compra:number
+  'FISC-2026-0001', 'HUGL800101ABC', 1
+}
+

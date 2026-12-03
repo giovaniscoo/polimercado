@@ -1,5 +1,6 @@
 # Dependencias Funcionales y Normalización — `PoliMercado`
 
+**Responsable (Integrante 1):** Antonio Giovanni García Carrasco  
 **Responsable:** Antonio Giovanni García Carrasco  
 **Esquema base analizado:** `polimercado.sql` (8 relaciones reales)
 
