@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: polimercado_db
+    env_file:
+      - .env.example
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-polimercado_db}
+      POSTGRES_USER: ${POSTGRES_USER:-polimercado_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-polimercado_test_pass}
+    volumes:
+      - polimercado_pgdata:/var/lib/postgresql/data
+      - ./migraciones:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-polimercado_user} -d $${POSTGRES_DB:-polimercado_db}"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  runner:
+    image: python:3.12-alpine
+    container_name: polimercado_runner
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env.example
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-polimercado_db}
+      POSTGRES_USER: ${POSTGRES_USER:-polimercado_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-polimercado_test_pass}
+    volumes:
+      - ./consultas:/consultas:ro
+      - ./relax:/relax
+    command: >
+      sh -c "
+        apk add --no-cache postgresql-client >/dev/null &&
+        pip install --no-cache-dir psycopg2-binary >/dev/null &&
+        echo '=== EJECUTANDO CONSULTAS SQL DE POLIMERCADO ===' &&
+        for f in /consultas/*.sql; do
+          [ -e \"$$f\" ] || continue;
+          PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h db -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -v ON_ERROR_STOP=1 -f \"$$f\";
+        done &&
+        echo '=== REGENERANDO GRUPO DE RELAX ===' &&
+        python /relax/exportar-grupo.py
+      "
+
+volumes:
+  polimercado_pgdata:

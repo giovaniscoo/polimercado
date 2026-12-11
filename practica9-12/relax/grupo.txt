@@ -1,0 +1,166 @@
+group: PoliMercado_Normalizado
+
+escuela = {
+  id_escuela:number, nombre:string
+  1, 'ESIME Zacatenco'
+  2, 'ESIME Ticomán'
+  3, 'ESIME Azcapotzalco'
+  4, 'ESIME Culhuacán'
+  5, 'ESIA Zacatenco'
+  6, 'ESIA Ticomán'
+  7, 'ESIA Tecamachalco'
+  8, 'ESCOM'
+  9, 'ESFM'
+  10, 'ESIQUIE'
+  11, 'ESIT'
+  12, 'UPIITA'
+  13, 'ENCB Santo Tomás'
+  14, 'ENCB Zacatenco'
+  15, 'ESM'
+  16, 'ENMH'
+  17, 'ENBA'
+  18, 'ESEO'
+  19, 'CICS Santo Tomás'
+  20, 'CICS Milpa Alta'
+  21, 'UPIBI'
+  22, 'ESCA Santo Tomás'
+  23, 'ESCA Tepepan'
+  24, 'ESE'
+  25, 'EST'
+}
+
+categoria = {
+  id_categoria:number, nombre:string
+  1, 'Accesorios y Merch IPN'
+  2, 'Asesorías Académicas'
+  3, 'Comida y Bebidas'
+  4, 'Electrónica y Componentes'
+  5, 'Libros y Apuntes'
+  6, 'Papelería y Dibujo'
+}
+
+cliente = {
+  id_cliente:number, nombre:string, telefono_whatsapp:string, id_escuela:number
+  1, 'Antonio Giovanni García Carrasco', '5510010001', 8
+  2, 'Mariana López Hernández', '5510010002', 8
+  3, 'Carlos Eduardo Ramírez Soto', '5510010003', 12
+  4, 'Fernanda Sofía Torres Cruz', '5510010004', 1
+  5, 'Diego Alejandro Mendoza Ruiz', '5510010005', 5
+  6, 'Valeria Guadalupe Ortiz Vega', '5510010006', 9
+  8, 'Ana Paola Castillo Morales', '5510010008', 14
+  9, 'Ricardo Iván Navarro Pérez', '5510010009', 22
+  10, 'Daniela Monserrat Flores Reyes', '5510010010', 8
+  11, 'Dr. Héctor Manuel Salinas Gómez', '5520020011', 8
+  12, 'M. en C. Laura Patricia Ríos Gil', '5520020012', 12
+  13, 'Ing. Roberto Carlos Delgado Luna', '5520020013', 1
+  14, 'Dra. Gabriela Jiménez Pacheco', '5520020014', 14
+  15, 'Lic. Fernando Aguilar Vázquez', '5520020015', 22
+  16, 'Mtro. Oscar Eduardo Campos Trejo', '5520020016', 10
+  17, 'Ing. Sofía Alejandra Bravo Núñez', '5520020017', 3
+  18, 'Lic. Claudia Verónica Mora Silva', '5520020018', 21
+  19, 'M. en C. Arturo Domínguez León', '5520020019', 8
+  20, 'Dra. Beatriz Elena Acosta Ponce', '5520020020', 15
+}
+
+estudiante = {
+  id_cliente:number, boleta:string, carrera:string
+  1, '2025630142', 'Ingeniería en Sistemas Computacionales'
+  2, '2025630219', 'Ingeniería en Inteligencia Artificial'
+  3, '2024640108', 'Ingeniería Mecatrónica'
+  4, '2024301195', 'Ingeniería en Comunicaciones y Electrónica'
+  5, '2023310482', 'Ingeniería Civil'
+  6, '2025320074', 'Licenciatura en Física y Matemáticas'
+  8, '2023510890', 'Ingeniería Bioquímica'
+  9, '2024400612', 'Contador Público'
+  10, '2025630388', 'Licenciatura en Ciencia de Datos'
+}
+
+docente_administrativo = {
+  id_cliente:number, num_empleado:string, departamento:string
+  11, 'EMP-10421', 'Departamento de Ingeniería en Sistemas Computacionales'
+  12, 'EMP-10894', 'Departamento de Tecnologías Avanzadas'
+  13, 'EMP-11205', 'Academia de Electrónica'
+  14, 'EMP-11567', 'Departamento de Biofísica'
+  15, 'EMP-11902', 'Subdirección Administrativa'
+  16, 'EMP-12310', 'Departamento de Ingeniería Química Industrial'
+  17, 'EMP-12744', 'Academia de Manufactura y Materiales'
+  18, 'EMP-13108', 'Coordinación de Gestión Escolar'
+  19, 'EMP-13590', 'Departamento de Formación Básica'
+  20, 'EMP-14012', 'Departamento de Ciencias Morfológicas'
+}
+
+producto = {
+  id_producto:number, id_vendedor:number, id_escuela:number, id_categoria:number, nombre:string, precio_costo:number, precio_venta:number, stock_disponible:number, es_global:number, imagen_url:string, creado_en:string
+  1, 1, 8, 3, 'Chilaquiles verdes con pollo', 22.00, 45.00, 15, 0, 'img/chilaquiles.jpg', '2026-12-11T02:41:07.449202+00:00'
+  2, 1, 8, 3, 'Café americano de olla 16 oz', 10.00, 25.00, 20, 0, 'img/cafe.jpg', '2026-12-11T02:41:07.449202+00:00'
+  3, 3, 12, 4, 'Protoboard 830 puntos + cables jumper', 65.00, 110.00, 8, 1, 'img/protoboard.jpg', '2026-12-11T02:41:07.449202+00:00'
+  4, 4, 1, 4, 'Kit Arduino Uno R3 compatible', 180.00, 280.00, 5, 1, 'img/arduino.jpg', '2026-12-11T02:41:07.449202+00:00'
+  5, 6, 9, 5, 'Cálculo de una Variable - Stewart 7a ed.', 200.00, 320.00, 3, 1, 'img/stewart.jpg', '2026-12-11T02:41:07.449202+00:00'
+  6, 1, 8, 5, 'Formulario impreso Ecuaciones Diferenciales', 12.00, 35.00, 25, 0, 'img/formulario.jpg', '2026-12-11T02:41:07.449202+00:00'
+  7, 5, 5, 6, 'Juego de escuadras profesionales sin bisel', 55.00, 95.00, 10, 1, 'img/escuadras.jpg', '2026-12-11T02:41:07.449202+00:00'
+  8, 5, 5, 6, 'Block marquilla A4 30 hojas', 35.00, 65.00, 12, 0, 'img/marquilla.jpg', '2026-12-11T02:41:07.449202+00:00'
+  9, 6, 9, 2, 'Asesoría 1h Cálculo y Álgebra Lineal', 0.00, 100.00, 10, 1, 'img/asesoria_mate.jpg', '2026-12-11T02:41:07.449202+00:00'
+  10, 1, 8, 2, 'Asesoría 1h Programación en C y Estructuras', 0.00, 120.00, 8, 1, 'img/asesoria_c.jpg', '2026-12-11T02:41:07.449202+00:00'
+  12, 10, 8, 1, 'Lanyard porta credencial guinda ESCOM', 25.00, 55.00, 18, 0, 'img/lanyard.jpg', '2026-12-11T02:41:07.449202+00:00'
+  13, 8, 14, 3, 'Sándwich integral de atún y panela', 19.00, 38.00, 12, 0, 'img/sandwich.jpg', '2026-12-11T02:41:07.449202+00:00'
+  14, 9, 22, 3, 'Brownie casero de chocolate', 10.00, 22.00, 20, 0, 'img/brownie.jpg', '2026-12-11T02:41:07.449202+00:00'
+  15, 4, 1, 4, 'Multímetro digital básico DT-830B', 90.00, 145.00, 6, 1, 'img/multimetro.jpg', '2026-12-11T02:41:07.449202+00:00'
+  16, 10, 8, 5, 'Guía resuelta ETS Diseño Digital', 20.00, 50.00, 14, 0, 'img/guia_fdd.jpg', '2026-12-11T02:41:07.449202+00:00'
+  17, 5, 5, 6, 'Portaminas metálico 0.5 mm', 42.00, 75.00, 9, 1, 'img/portaminas.jpg', '2026-12-11T02:41:07.449202+00:00'
+}
+
+compra = {
+  id_compra:number, fecha_hora:string, monto_total:number, estado_pago:string, metodo_pago:string, id_cliente:number
+  1, '2026-10-05T09:15:00', 115.00, 'Pagado', 'Efectivo contra entrega', 2
+  2, '2026-10-06T11:30:00', 390.00, 'Pagado', 'Transferencia SPEI', 3
+  3, '2026-10-08T13:45:00', 320.00, 'Pagado', 'Transferencia SPEI', 4
+  4, '2026-10-10T10:20:00', 225.00, 'Pagado', 'Efectivo contra entrega', 5
+  5, '2026-10-12T15:00:00', 200.00, 'Pagado', 'Transferencia SPEI', 6
+  7, '2026-10-15T14:05:00', 120.00, 'Pagado', 'Efectivo contra entrega', 11
+  8, '2026-10-18T16:40:00', 390.00, 'Pagado', 'Transferencia SPEI', 12
+  9, '2026-10-20T11:00:00', 170.00, 'Pagado', 'Efectivo contra entrega', 8
+  10, '2026-10-22T09:50:00', 70.00, 'Pagado', 'Efectivo contra entrega', 9
+  11, '2026-10-25T13:15:00', 45.00, 'Pendiente', 'Acuerdo con vendedor', 10
+  12, '2026-10-27T08:45:00', 50.00, 'Pendiente', 'Acuerdo con vendedor', 13
+  13, '2026-11-02T10:10:00', 430.00, 'Pagado', 'Transferencia SPEI', 2
+  14, '2026-11-04T14:30:00', 235.00, 'Pagado', 'Transferencia SPEI', 2
+}
+
+detalle_compra = {
+  id_compra:number, num_renglon:number, id_producto:number, cantidad:number, precio_unitario:number
+  1, 1, 1, 2, 45.00
+  1, 2, 2, 1, 25.00
+  2, 1, 3, 1, 110.00
+  2, 2, 4, 1, 280.00
+  3, 1, 5, 1, 320.00
+  4, 1, 7, 1, 95.00
+  4, 2, 8, 2, 65.00
+  5, 1, 9, 2, 100.00
+  7, 1, 13, 2, 38.00
+  7, 2, 14, 2, 22.00
+  9, 1, 10, 1, 120.00
+  9, 2, 16, 1, 50.00
+  10, 1, 6, 2, 35.00
+  11, 1, 1, 1, 45.00
+  12, 1, 2, 2, 25.00
+  13, 1, 3, 1, 110.00
+  13, 2, 5, 1, 320.00
+  14, 1, 7, 1, 95.00
+  14, 2, 9, 1, 100.00
+}
+
+factura = {
+  folio_fiscal:string, rfc:string, id_compra:number
+  'A1B2C3D4-1111-4000-8000-000000000001', 'LOHM050412AB1', 1
+  'A1B2C3D4-1111-4000-8000-000000000002', 'RASC040819CD2', 2
+  'A1B2C3D4-1111-4000-8000-000000000003', 'TOCF041122EF3', 3
+  'A1B2C3D4-1111-4000-8000-000000000004', 'MERD030715GH4', 4
+  'A1B2C3D4-1111-4000-8000-000000000005', 'ORVV050228IJ5', 5
+  'A1B2C3D4-1111-4000-8000-000000000007', 'SAGH800314MN7', 7
+  'A1B2C3D4-1111-4000-8000-000000000008', 'RIGL820625OP8', 8
+  'A1B2C3D4-1111-4000-8000-000000000009', 'CAMA031204QR9', 9
+  'A1B2C3D4-1111-4000-8000-000000000010', 'NAPR040517ST0', 10
+  'A1B2C3D4-1111-4000-8000-000000000013', 'LOHM050412AB1', 13
+  'A1B2C3D4-1111-4000-8000-000000000014', 'LOHM050412AB1', 14
+}
+
