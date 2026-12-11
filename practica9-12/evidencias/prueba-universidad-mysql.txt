@@ -1,0 +1,305 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+--------------
+START TRANSACTION
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+SELECT 'ESTADO INICIAL' AS prueba
+--------------
+
++----------------+
+| prueba         |
++----------------+
+| ESTADO INICIAL |
++----------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT COUNT(*) AS estudiantes FROM estudiantes
+--------------
+
++-------------+
+| estudiantes |
++-------------+
+|          15 |
++-------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT COUNT(*) AS inscripciones FROM inscripciones
+--------------
+
++---------------+
+| inscripciones |
++---------------+
+|            31 |
++---------------+
+1 row in set (0.01 sec)
+
+--------------
+SELECT SUM(inscritos) FROM grupos
+--------------
+
++----------------+
+| SUM(inscritos) |
++----------------+
+|             31 |
++----------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT * FROM vista_inconsistencias
+--------------
+
+Empty set (0.00 sec)
+
+--------------
+SELECT 'PRUEBA A: INSERCION' AS prueba
+--------------
+
++---------------------+
+| prueba              |
++---------------------+
+| PRUEBA A: INSERCION |
++---------------------+
+1 row in set (0.00 sec)
+
+--------------
+INSERT INTO inscripciones (
+    matricula_estudiante,
+    id_grupo,
+    fecha_inscripcion
+)
+VALUES ('2021-003', 1, CURRENT_DATE)
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+--------------
+SELECT id_grupo, inscritos
+FROM grupos WHERE id_grupo = 1
+--------------
+
++----------+-----------+
+| id_grupo | inscritos |
++----------+-----------+
+|        1 |         3 |
++----------+-----------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT * FROM vista_inconsistencias
+--------------
+
+Empty set (0.00 sec)
+
+--------------
+SELECT 'PRUEBA B: ELIMINACION DIRECTA' AS prueba
+--------------
+
++-------------------------------+
+| prueba                        |
++-------------------------------+
+| PRUEBA B: ELIMINACION DIRECTA |
++-------------------------------+
+1 row in set (0.00 sec)
+
+--------------
+DELETE FROM inscripciones
+WHERE matricula_estudiante = '2021-003'
+AND id_grupo = 1
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+--------------
+SELECT id_grupo, inscritos
+FROM grupos WHERE id_grupo = 1
+--------------
+
++----------+-----------+
+| id_grupo | inscritos |
++----------+-----------+
+|        1 |         2 |
++----------+-----------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT * FROM vista_inconsistencias
+--------------
+
+Empty set (0.00 sec)
+
+--------------
+SELECT 'PRUEBA C: CAMBIO DE GRUPO' AS prueba
+--------------
+
++---------------------------+
+| prueba                    |
++---------------------------+
+| PRUEBA C: CAMBIO DE GRUPO |
++---------------------------+
+1 row in set (0.00 sec)
+
+--------------
+UPDATE inscripciones
+SET id_grupo = 1
+WHERE id_inscripcion = 30
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+--------------
+SELECT id_grupo, inscritos
+FROM grupos WHERE id_grupo IN (1,8)
+--------------
+
++----------+-----------+
+| id_grupo | inscritos |
++----------+-----------+
+|        1 |         3 |
+|        8 |         1 |
++----------+-----------+
+2 rows in set (0.00 sec)
+
+--------------
+SELECT * FROM vista_inconsistencias
+--------------
+
+Empty set (0.00 sec)
+
+--------------
+SELECT 'PRUEBA D: ELIMINACION EN CASCADA' AS prueba
+--------------
+
++----------------------------------+
+| prueba                           |
++----------------------------------+
+| PRUEBA D: ELIMINACION EN CASCADA |
++----------------------------------+
+1 row in set (0.00 sec)
+
+--------------
+DELETE FROM estudiantes
+WHERE matricula = '2021-003'
+--------------
+
+Query OK, 1 row affected (0.00 sec)
+
+--------------
+SELECT COUNT(*) AS estudiantes FROM estudiantes
+--------------
+
++-------------+
+| estudiantes |
++-------------+
+|          14 |
++-------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT COUNT(*) AS inscripciones FROM inscripciones
+--------------
+
++---------------+
+| inscripciones |
++---------------+
+|            29 |
++---------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT SUM(inscritos) FROM grupos
+--------------
+
++----------------+
+| SUM(inscritos) |
++----------------+
+|             31 |
++----------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT * FROM vista_inconsistencias
+--------------
+
++----------+-------------+--------+
+| id_grupo | registrados | reales |
++----------+-------------+--------+
+|        1 |           3 |      2 |
+|       22 |           1 |      0 |
++----------+-------------+--------+
+2 rows in set (0.00 sec)
+
+--------------
+SELECT COUNT(*) AS total_inconsistencias
+FROM vista_inconsistencias
+--------------
+
++-----------------------+
+| total_inconsistencias |
++-----------------------+
+|                     2 |
++-----------------------+
+1 row in set (0.00 sec)
+
+--------------
+ROLLBACK
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+SELECT 'ESTADO FINAL RESTAURADO' AS prueba
+--------------
+
++-------------------------+
+| prueba                  |
++-------------------------+
+| ESTADO FINAL RESTAURADO |
++-------------------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT COUNT(*) AS estudiantes FROM estudiantes
+--------------
+
++-------------+
+| estudiantes |
++-------------+
+|          15 |
++-------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT COUNT(*) AS inscripciones FROM inscripciones
+--------------
+
++---------------+
+| inscripciones |
++---------------+
+|            31 |
++---------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT SUM(inscritos) FROM grupos
+--------------
+
++----------------+
+| SUM(inscritos) |
++----------------+
+|             31 |
++----------------+
+1 row in set (0.00 sec)
+
+--------------
+SELECT * FROM vista_inconsistencias
+--------------
+
+Empty set (0.00 sec)
+
+Bye

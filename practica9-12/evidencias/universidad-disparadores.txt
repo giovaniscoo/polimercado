@@ -1,0 +1,208 @@
+\set ON_ERROR_STOP on
+\pset pager off
+Pager usage is off.
+BEGIN;
+BEGIN
+UPDATE grupos g
+SET inscritos = (
+    SELECT COUNT(*)
+    FROM inscripciones i
+    WHERE i.id_grupo = g.id_grupo
+);
+UPDATE 24
+CREATE OR REPLACE FUNCTION fn_actualizar_inscritos()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+
+        UPDATE grupos
+        SET inscritos = inscritos + 1
+        WHERE id_grupo = NEW.id_grupo;
+
+    ELSIF TG_OP = 'DELETE' THEN
+
+        UPDATE grupos
+        SET inscritos = inscritos - 1
+        WHERE id_grupo = OLD.id_grupo;
+
+    ELSIF TG_OP = 'UPDATE' THEN
+
+        IF OLD.id_grupo IS DISTINCT FROM NEW.id_grupo THEN
+
+            UPDATE grupos
+            SET inscritos = inscritos - 1
+            WHERE id_grupo = OLD.id_grupo;
+
+            UPDATE grupos
+            SET inscritos = inscritos + 1
+            WHERE id_grupo = NEW.id_grupo;
+
+        END IF;
+
+    END IF;
+
+    RETURN NULL;
+END;
+$$;
+CREATE FUNCTION
+CREATE TRIGGER tr_inscripcion_insert
+AFTER INSERT ON inscripciones
+FOR EACH ROW
+EXECUTE FUNCTION fn_actualizar_inscritos();
+CREATE TRIGGER
+CREATE TRIGGER tr_inscripcion_delete
+AFTER DELETE ON inscripciones
+FOR EACH ROW
+EXECUTE FUNCTION fn_actualizar_inscritos();
+CREATE TRIGGER
+CREATE TRIGGER tr_inscripcion_update
+AFTER UPDATE OF id_grupo ON inscripciones
+FOR EACH ROW
+EXECUTE FUNCTION fn_actualizar_inscritos();
+CREATE TRIGGER
+CREATE OR REPLACE VIEW vista_inconsistencias AS
+SELECT
+    g.id_grupo,
+    g.inscritos AS registrados,
+    COUNT(i.id_inscripcion) AS reales
+FROM grupos g
+LEFT JOIN inscripciones i
+ON g.id_grupo = i.id_grupo
+GROUP BY g.id_grupo, g.inscritos
+HAVING g.inscritos <> COUNT(i.id_inscripcion);
+CREATE VIEW
+COMMIT;
+COMMIT
+\echo 'Total de inscritos despues de recalcular'
+Total de inscritos despues de recalcular
+SELECT SUM(inscritos) FROM grupos;
+ sum 
+-----
+  31
+(1 row)
+
+\echo 'Inconsistencias iniciales'
+Inconsistencias iniciales
+SELECT * FROM vista_inconsistencias;
+ id_grupo | registrados | reales 
+----------+-------------+--------
+(0 rows)
+
+\echo 'Estudiantes disponibles'
+Estudiantes disponibles
+SELECT matricula, nombre
+FROM estudiantes
+ORDER BY matricula;
+ matricula |  nombre   
+-----------+-----------
+ 2021-001  | Andrés
+ 2021-002  | Gabriela
+ 2021-003  | Francisco
+ 2022-001  | Carmen
+ 2022-002  | Roberto
+ 2022-003  | Ana
+ 2022-004  | Luis
+ 2022-005  | Isabel
+ 2023-001  | Juan
+ 2023-002  | María
+ 2023-003  | Pedro
+ 2023-004  | Laura
+ 2023-005  | Diego
+ 2024-001  | Valentina
+ 2024-002  | Sebastián
+(15 rows)
+
+\echo 'Grupos disponibles'
+Grupos disponibles
+SELECT id_grupo, inscritos, cupo
+FROM grupos
+ORDER BY id_grupo;
+ id_grupo | inscritos | cupo 
+----------+-----------+------
+        1 |         2 |   40
+        2 |         0 |   40
+        3 |         2 |   35
+        4 |         1 |   35
+        5 |         2 |   30
+        6 |         2 |   35
+        7 |         2 |   25
+        8 |         2 |   20
+        9 |         2 |   15
+       10 |         2 |   45
+       11 |         0 |   45
+       12 |         2 |   40
+       13 |         1 |   35
+       14 |         0 |   30
+       15 |         1 |   35
+       16 |         1 |   30
+       17 |         1 |   25
+       18 |         1 |   30
+       19 |         1 |   25
+       20 |         2 |   30
+       21 |         1 |   20
+       22 |         1 |   30
+       23 |         1 |   20
+       24 |         1 |   15
+(24 rows)
+
+\echo 'Inscripciones disponibles'
+Inscripciones disponibles
+SELECT id_inscripcion, matricula_estudiante, id_grupo
+FROM inscripciones
+ORDER BY id_inscripcion;
+ id_inscripcion | matricula_estudiante | id_grupo 
+----------------+----------------------+----------
+              1 | 2024-001             |        1
+              2 | 2024-001             |       10
+              3 | 2024-002             |        1
+              4 | 2024-002             |       10
+              5 | 2023-001             |        3
+              6 | 2023-001             |        6
+              7 | 2023-002             |        3
+              8 | 2023-002             |        5
+              9 | 2023-003             |        4
+             10 | 2023-003             |       12
+             11 | 2023-004             |       13
+             12 | 2023-004             |       15
+             13 | 2023-005             |       12
+             14 | 2023-005             |       18
+             15 | 2022-001             |        7
+             16 | 2022-001             |        8
+             17 | 2022-001             |       17
+             18 | 2022-002             |        6
+             19 | 2022-002             |       16
+             20 | 2022-003             |        7
+             21 | 2022-003             |       19
+             22 | 2022-004             |        5
+             23 | 2022-004             |       20
+             24 | 2022-005             |       20
+             25 | 2022-005             |       21
+             26 | 2021-001             |        9
+             27 | 2021-001             |       23
+             28 | 2021-002             |        9
+             29 | 2021-002             |       24
+             30 | 2021-003             |        8
+             31 | 2021-003             |       22
+(31 rows)
+
+\echo 'Estudiantes sin tutorias asociadas'
+Estudiantes sin tutorias asociadas
+SELECT e.matricula
+FROM estudiantes e
+WHERE NOT EXISTS (
+    SELECT 1 FROM tutorias t
+    WHERE t.matricula_estudiante = e.matricula
+)
+AND EXISTS (
+    SELECT 1 FROM inscripciones i
+    WHERE i.matricula_estudiante = e.matricula
+);
+ matricula 
+-----------
+ 2024-002
+ 2022-005
+ 2021-003
+(3 rows)
+

@@ -1,0 +1,106 @@
+\set ON_ERROR_STOP on
+\pset pager off
+Pager usage is off.
+\echo 'Vista de reporte'
+Vista de reporte
+SELECT * FROM vista_reporte_compras;
+ id_compra |     fecha_hora      |            comprador             |                  producto                   |         categoria         | cantidad | precio_unitario | subtotal 
+-----------+---------------------+----------------------------------+---------------------------------------------+---------------------------+----------+-----------------+----------
+         1 | 2026-10-05 09:15:00 | Mariana López Hernández          | Chilaquiles verdes con pollo                | Comida y Bebidas          |        2 |           45.00 |    90.00
+         1 | 2026-10-05 09:15:00 | Mariana López Hernández          | Café americano de olla 16 oz                | Comida y Bebidas          |        1 |           25.00 |    25.00
+         2 | 2026-10-06 11:30:00 | Carlos Eduardo Ramírez Soto      | Protoboard 830 puntos + cables jumper       | Electrónica y Componentes |        1 |          110.00 |   110.00
+         2 | 2026-10-06 11:30:00 | Carlos Eduardo Ramírez Soto      | Kit Arduino Uno R3 compatible               | Electrónica y Componentes |        1 |          280.00 |   280.00
+         3 | 2026-10-08 13:45:00 | Fernanda Sofía Torres Cruz       | Cálculo de una Variable - Stewart 7a ed.    | Libros y Apuntes          |        1 |          320.00 |   320.00
+         4 | 2026-10-10 10:20:00 | Diego Alejandro Mendoza Ruiz     | Juego de escuadras profesionales sin bisel  | Papelería y Dibujo        |        1 |           95.00 |    95.00
+         4 | 2026-10-10 10:20:00 | Diego Alejandro Mendoza Ruiz     | Block marquilla A4 30 hojas                 | Papelería y Dibujo        |        2 |           65.00 |   130.00
+         5 | 2026-10-12 15:00:00 | Valeria Guadalupe Ortiz Vega     | Asesoría 1h Cálculo y Álgebra Lineal        | Asesorías Académicas      |        2 |          100.00 |   200.00
+         6 | 2026-10-14 12:10:00 | Jorge Luis Hernández Díaz        | Pin metálico Burrito Blanco IPN             | Accesorios y Merch IPN    |        2 |           40.00 |    80.00
+         6 | 2026-10-14 12:10:00 | Jorge Luis Hernández Díaz        | Lanyard porta credencial guinda ESCOM       | Accesorios y Merch IPN    |        1 |           55.00 |    55.00
+         7 | 2026-10-15 14:05:00 | Dr. Héctor Manuel Salinas Gómez  | Sándwich integral de atún y panela          | Comida y Bebidas          |        2 |           38.00 |    76.00
+         7 | 2026-10-15 14:05:00 | Dr. Héctor Manuel Salinas Gómez  | Brownie casero de chocolate                 | Comida y Bebidas          |        2 |           22.00 |    44.00
+         8 | 2026-10-18 16:40:00 | M. en C. Laura Patricia Ríos Gil | Sudadera universitaria guinda talla M       | Accesorios y Merch IPN    |        1 |          390.00 |   390.00
+         9 | 2026-10-20 11:00:00 | Ana Paola Castillo Morales       | Asesoría 1h Programación en C y Estructuras | Asesorías Académicas      |        1 |          120.00 |   120.00
+         9 | 2026-10-20 11:00:00 | Ana Paola Castillo Morales       | Guía resuelta ETS Diseño Digital            | Libros y Apuntes          |        1 |           50.00 |    50.00
+        10 | 2026-10-22 09:50:00 | Ricardo Iván Navarro Pérez       | Formulario impreso Ecuaciones Diferenciales | Libros y Apuntes          |        2 |           35.00 |    70.00
+        11 | 2026-10-25 13:15:00 | Daniela Monserrat Flores Reyes   | Chilaquiles verdes con pollo                | Comida y Bebidas          |        1 |           45.00 |    45.00
+        12 | 2026-10-27 08:45:00 | Ing. Roberto Carlos Delgado Luna | Café americano de olla 16 oz                | Comida y Bebidas          |        2 |           25.00 |    50.00
+        13 | 2026-11-02 10:10:00 | Mariana López Hernández          | Protoboard 830 puntos + cables jumper       | Electrónica y Componentes |        1 |          110.00 |   110.00
+        13 | 2026-11-02 10:10:00 | Mariana López Hernández          | Cálculo de una Variable - Stewart 7a ed.    | Libros y Apuntes          |        1 |          320.00 |   320.00
+        14 | 2026-11-04 14:30:00 | Mariana López Hernández          | Juego de escuadras profesionales sin bisel  | Papelería y Dibujo        |        1 |           95.00 |    95.00
+        14 | 2026-11-04 14:30:00 | Mariana López Hernández          | Asesoría 1h Cálculo y Álgebra Lineal        | Asesorías Académicas      |        1 |          100.00 |   100.00
+        14 | 2026-11-04 14:30:00 | Mariana López Hernández          | Pin metálico Burrito Blanco IPN             | Accesorios y Merch IPN    |        1 |           40.00 |    40.00
+(23 rows)
+
+\echo 'Vista de seguridad'
+Vista de seguridad
+SELECT * FROM vista_clientes_publicos;
+ id_cliente |              nombre              | id_escuela 
+------------+----------------------------------+------------
+          1 | Antonio Giovanni García Carrasco |          8
+          2 | Mariana López Hernández          |          8
+          3 | Carlos Eduardo Ramírez Soto      |         12
+          4 | Fernanda Sofía Torres Cruz       |          1
+          5 | Diego Alejandro Mendoza Ruiz     |          5
+          6 | Valeria Guadalupe Ortiz Vega     |          9
+          7 | Jorge Luis Hernández Díaz        |         26
+          8 | Ana Paola Castillo Morales       |         14
+          9 | Ricardo Iván Navarro Pérez       |         22
+         10 | Daniela Monserrat Flores Reyes   |          8
+         11 | Dr. Héctor Manuel Salinas Gómez  |          8
+         12 | M. en C. Laura Patricia Ríos Gil |         12
+         13 | Ing. Roberto Carlos Delgado Luna |          1
+         14 | Dra. Gabriela Jiménez Pacheco    |         14
+         15 | Lic. Fernando Aguilar Vázquez    |         22
+         16 | Mtro. Oscar Eduardo Campos Trejo |         10
+         17 | Ing. Sofía Alejandra Bravo Núñez |          3
+         18 | Lic. Claudia Verónica Mora Silva |         21
+         19 | M. en C. Arturo Domínguez León   |          8
+         20 | Dra. Beatriz Elena Acosta Ponce  |         15
+(20 rows)
+
+\echo 'Vista actualizable'
+Vista actualizable
+BEGIN;
+BEGIN
+SELECT * FROM vista_productos_editables
+WHERE id_producto = 1;
+ id_producto |            nombre            | precio_venta | stock_disponible 
+-------------+------------------------------+--------------+------------------
+           1 | Chilaquiles verdes con pollo |        45.00 |               15
+(1 row)
+
+UPDATE vista_productos_editables
+SET precio_venta = 50
+WHERE id_producto = 1;
+UPDATE 1
+SELECT id_producto, nombre, precio_venta
+FROM producto
+WHERE id_producto = 1;
+ id_producto |            nombre            | precio_venta 
+-------------+------------------------------+--------------
+           1 | Chilaquiles verdes con pollo |        50.00
+(1 row)
+
+ROLLBACK;
+ROLLBACK
+\echo 'Comprobacion de restauracion'
+Comprobacion de restauracion
+SELECT id_producto, nombre, precio_venta
+FROM producto
+WHERE id_producto = 1;
+ id_producto |            nombre            | precio_venta 
+-------------+------------------------------+--------------
+           1 | Chilaquiles verdes con pollo |        45.00
+(1 row)
+
+\echo 'Roles existentes'
+Roles existentes
+SELECT rolname
+FROM pg_roles
+WHERE rolname NOT LIKE 'pg_%'
+ORDER BY rolname;
+     rolname      
+------------------
+ polimercado_user
+(1 row)
+

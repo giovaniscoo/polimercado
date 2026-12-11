@@ -1,0 +1,7 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Trigger	Event	Table	Statement	Timing	Created	sql_mode	Definer	character_set_client	collation_connection	Database Collation
+tr_inscripcion_insert	INSERT	inscripciones	BEGIN\n    UPDATE grupos\n    SET inscritos = inscritos + 1\n    WHERE id_grupo = NEW.id_grupo;\nEND	AFTER	2026-12-11 03:15:54.59	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	root@localhost	latin1	latin1_swedish_ci	utf8mb4_unicode_ci
+tr_inscripcion_update	UPDATE	inscripciones	BEGIN\n    IF OLD.id_grupo <> NEW.id_grupo THEN\n\n        UPDATE grupos\n        SET inscritos = inscritos - 1\n        WHERE id_grupo = OLD.id_grupo;\n\n        UPDATE grupos\n        SET inscritos = inscritos + 1\n        WHERE id_grupo = NEW.id_grupo;\n\n    END IF;\nEND	AFTER	2026-12-11 03:15:54.59	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	root@localhost	latin1	latin1_swedish_ci	utf8mb4_unicode_ci
+tr_inscripcion_delete	DELETE	inscripciones	BEGIN\n    UPDATE grupos\n    SET inscritos = inscritos - 1\n    WHERE id_grupo = OLD.id_grupo;\nEND	AFTER	2026-12-11 03:15:54.59	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	root@localhost	latin1	latin1_swedish_ci	utf8mb4_unicode_ci
+SUM(inscritos)
+31

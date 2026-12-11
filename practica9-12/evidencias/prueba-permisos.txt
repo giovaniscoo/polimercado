@@ -1,0 +1,83 @@
+\set ON_ERROR_STOP on
+BEGIN;
+BEGIN
+SET ROLE rol_consulta;
+SET
+\echo 'Consulta autorizada'
+Consulta autorizada
+SELECT * FROM vista_clientes_publicos LIMIT 5;
+ id_cliente |              nombre              | id_escuela 
+------------+----------------------------------+------------
+          1 | Antonio Giovanni García Carrasco |          8
+          2 | Mariana López Hernández          |          8
+          3 | Carlos Eduardo Ramírez Soto      |         12
+          4 | Fernanda Sofía Torres Cruz       |          1
+          5 | Diego Alejandro Mendoza Ruiz     |          5
+(5 rows)
+
+\echo 'Consulta prohibida'
+Consulta prohibida
+DO $$
+BEGIN
+    BEGIN
+        PERFORM telefono_whatsapp FROM cliente;
+    EXCEPTION WHEN insufficient_privilege THEN
+        RAISE NOTICE 'PASS: Tabla original protegida';
+        RETURN;
+    END;
+
+    RAISE EXCEPTION 'FAIL: Acceso indebido';
+END;
+$$;
+NOTICE:  PASS: Tabla original protegida
+DO
+RESET ROLE;
+RESET
+SET ROLE rol_aplicacion;
+SET
+\echo 'Escritura directa prohibida'
+Escritura directa prohibida
+DO $$
+BEGIN
+    BEGIN
+        UPDATE producto
+        SET stock_disponible = 100
+        WHERE id_producto = 1;
+    EXCEPTION WHEN insufficient_privilege THEN
+        RAISE NOTICE 'PASS: UPDATE directo prohibido';
+        RETURN;
+    END;
+
+    RAISE EXCEPTION 'FAIL: Escritura directa permitida';
+END;
+$$;
+NOTICE:  PASS: UPDATE directo prohibido
+DO
+\echo 'Procedimiento autorizado'
+Procedimiento autorizado
+CALL registrar_compra(2, 1, 1);
+NOTICE:  Compra 16 registrada correctamente. Total: 45.00
+CALL
+RESET ROLE;
+RESET
+SELECT COUNT(*) AS compras FROM compra;
+ compras 
+---------
+      15
+(1 row)
+
+DO $$
+BEGIN
+    IF (SELECT COUNT(*) FROM compra) <> 15
+    OR (SELECT stock_disponible FROM producto
+        WHERE id_producto = 1) IS DISTINCT FROM 14 THEN
+        RAISE EXCEPTION 'FAIL: Procedimiento autorizado incorrecto';
+    END IF;
+
+    RAISE NOTICE 'PASS: Escritura mediante procedimiento';
+END;
+$$;
+DO
+ROLLBACK;
+NOTICE:  PASS: Escritura mediante procedimiento
+ROLLBACK

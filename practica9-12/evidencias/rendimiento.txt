@@ -1,0 +1,299 @@
+\set ON_ERROR_STOP on
+\pset pager off
+Pager usage is off.
+\timing on
+Timing is on.
+BEGIN;
+BEGIN
+Time: 0.142 ms
+\echo '1. Cantidad original de productos'
+1. Cantidad original de productos
+SELECT COUNT(*) FROM producto;
+ count 
+-------
+    18
+(1 row)
+
+Time: 1.533 ms
+\echo '2. Generacion de 100000 productos sinteticos'
+2. Generacion de 100000 productos sinteticos
+INSERT INTO producto (
+    id_vendedor,
+    id_escuela,
+    id_categoria,
+    nombre,
+    precio_costo,
+    precio_venta,
+    stock_disponible
+)
+SELECT
+    1,
+    8,
+    1 + (n % 6),
+    'Producto rendimiento ' || n,
+    20,
+    50 + (n % 1000),
+    10
+FROM generate_series(1,100000) AS n;
+INSERT 0 100000
+Time: 2333.858 ms (00:02.334)
+ANALYZE producto;
+ANALYZE
+Time: 82.681 ms
+SELECT COUNT(*) AS total_productos
+FROM producto;
+ total_productos 
+-----------------
+          100018
+(1 row)
+
+Time: 5.232 ms
+\echo '3. Consulta SIN indice'
+3. Consulta SIN indice
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT *
+FROM producto
+WHERE nombre = 'Producto rendimiento 99999';
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Seq Scan on producto  (cost=0.00..2670.23 rows=1 width=84) (actual time=5.593..5.593 rows=1 loops=1)
+   Filter: ((nombre)::text = 'Producto rendimiento 99999'::text)
+   Rows Removed by Filter: 100017
+   Buffers: shared hit=1420
+ Planning:
+   Buffers: shared hit=38
+ Planning Time: 0.112 ms
+ Execution Time: 5.604 ms
+(8 rows)
+
+Time: 6.078 ms
+\echo '4. Creacion del indice'
+4. Creacion del indice
+CREATE INDEX idx_producto_nombre
+ON producto(nombre);
+CREATE INDEX
+Time: 107.172 ms
+ANALYZE producto;
+ANALYZE
+Time: 70.164 ms
+\echo '5. Misma consulta CON indice'
+5. Misma consulta CON indice
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT *
+FROM producto
+WHERE nombre = 'Producto rendimiento 99999';
+                                                          QUERY PLAN                                                           
+-------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_producto_nombre on producto  (cost=0.42..8.44 rows=1 width=82) (actual time=0.028..0.029 rows=1 loops=1)
+   Index Cond: ((nombre)::text = 'Producto rendimiento 99999'::text)
+   Buffers: shared hit=1 read=3
+ Planning:
+   Buffers: shared hit=37 read=1
+ Planning Time: 0.177 ms
+ Execution Time: 0.052 ms
+(7 rows)
+
+Time: 0.410 ms
+\echo '6. Tamano del indice'
+6. Tamano del indice
+SELECT
+    pg_size_pretty(
+        pg_relation_size('idx_producto_nombre')
+    ) AS tamano_indice,
+    pg_relation_size('idx_producto_nombre')
+        AS bytes;
+ tamano_indice |  bytes  
+---------------+---------
+ 4880 kB       | 4997120
+(1 row)
+
+Time: 0.300 ms
+\echo '7. Consulta que no aprovecha el indice'
+7. Consulta que no aprovecha el indice
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT AVG(precio_venta)
+FROM producto;
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=2670.23..2670.24 rows=1 width=32) (actual time=11.938..11.939 rows=1 loops=1)
+   Buffers: shared hit=1420
+   ->  Seq Scan on producto  (cost=0.00..2420.18 rows=100018 width=5) (actual time=0.003..6.925 rows=100018 loops=1)
+         Buffers: shared hit=1420
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.079 ms
+ Execution Time: 11.947 ms
+(8 rows)
+
+Time: 12.207 ms
+\echo '8. Insercion masiva SIN indice'
+8. Insercion masiva SIN indice
+DROP INDEX idx_producto_nombre;
+DROP INDEX
+Time: 0.624 ms
+SAVEPOINT carga_sin_indice;
+SAVEPOINT
+Time: 0.076 ms
+EXPLAIN (ANALYZE, BUFFERS)
+INSERT INTO producto (
+    id_vendedor,
+    id_escuela,
+    id_categoria,
+    nombre,
+    precio_costo,
+    precio_venta,
+    stock_disponible
+)
+SELECT
+    1, 8, 1,
+    'Carga adicional ' || n,
+    20, 50, 10
+FROM generate_series(1,10000) AS n;
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Insert on producto  (cost=0.00..275.00 rows=0 width=0) (actual time=29.954..29.954 rows=0 loops=1)
+   Buffers: shared hit=40299 dirtied=161 written=161
+   ->  Function Scan on generate_series n  (cost=0.00..275.00 rows=10000 width=315) (actual time=0.518..3.606 rows=10000 loops=1)
+         Buffers: shared hit=10000
+ Planning Time: 0.046 ms
+ Trigger for constraint producto_id_vendedor_fkey: time=76.644 calls=10000
+ Trigger for constraint producto_id_escuela_fkey: time=75.666 calls=10000
+ Trigger for constraint producto_id_categoria_fkey: time=75.774 calls=10000
+ Trigger tr_validar_producto: time=4.902 calls=10000
+ Execution Time: 259.609 ms
+(10 rows)
+
+Time: 259.894 ms
+ROLLBACK TO carga_sin_indice;
+ROLLBACK
+Time: 0.068 ms
+\echo '9. Insercion masiva CON indice'
+9. Insercion masiva CON indice
+CREATE INDEX idx_producto_nombre
+ON producto(nombre);
+CREATE INDEX
+Time: 77.820 ms
+SAVEPOINT carga_con_indice;
+SAVEPOINT
+Time: 0.073 ms
+EXPLAIN (ANALYZE, BUFFERS)
+INSERT INTO producto (
+    id_vendedor,
+    id_escuela,
+    id_categoria,
+    nombre,
+    precio_costo,
+    precio_venta,
+    stock_disponible
+)
+SELECT
+    1, 8, 1,
+    'Carga adicional ' || n,
+    20, 50, 10
+FROM generate_series(1,10000) AS n;
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Insert on producto  (cost=0.00..275.00 rows=0 width=0) (actual time=31.497..31.497 rows=0 loops=1)
+   Buffers: shared hit=70462 read=6 dirtied=250 written=245
+   ->  Function Scan on generate_series n  (cost=0.00..275.00 rows=10000 width=315) (actual time=0.391..3.517 rows=10000 loops=1)
+         Buffers: shared hit=10000
+ Planning Time: 0.054 ms
+ Trigger for constraint producto_id_vendedor_fkey: time=72.381 calls=10000
+ Trigger for constraint producto_id_escuela_fkey: time=71.781 calls=10000
+ Trigger for constraint producto_id_categoria_fkey: time=71.769 calls=10000
+ Trigger tr_validar_producto: time=4.765 calls=10000
+ Execution Time: 248.986 ms
+(10 rows)
+
+Time: 249.262 ms
+ROLLBACK TO carga_con_indice;
+ROLLBACK
+Time: 0.084 ms
+\echo '10. Costo de disparadores en 100000 filas'
+10. Costo de disparadores en 100000 filas
+SAVEPOINT prueba_triggers;
+SAVEPOINT
+Time: 0.042 ms
+EXPLAIN (ANALYZE, BUFFERS)
+UPDATE producto
+SET stock_disponible = stock_disponible + 1
+WHERE nombre LIKE 'Producto rendimiento %';
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Update on producto  (cost=0.00..3315.64 rows=0 width=0) (actual time=712.325..712.326 rows=0 loops=1)
+   Buffers: shared hit=1182071 read=604 dirtied=2904 written=2300
+   ->  Seq Scan on producto  (cost=0.00..3315.64 rows=108567 width=10) (actual time=0.005..16.005 rows=100000 loops=1)
+         Filter: ((nombre)::text ~~ 'Producto rendimiento %'::text)
+         Rows Removed by Filter: 18
+         Buffers: shared hit=1687
+ Planning:
+   Buffers: shared hit=4 read=4
+ Planning Time: 0.163 ms
+ Trigger for constraint producto_id_vendedor_fkey: time=817.844 calls=100000
+ Trigger for constraint producto_id_escuela_fkey: time=740.691 calls=100000
+ Trigger for constraint producto_id_categoria_fkey: time=726.950 calls=100000
+ Trigger tr_auditar_producto: time=1154.794 calls=100000
+ Trigger tr_validar_producto: time=72.789 calls=100000
+ Execution Time: 4172.368 ms
+(15 rows)
+
+Time: 4172.750 ms (00:04.173)
+ROLLBACK TO prueba_triggers;
+ROLLBACK
+Time: 0.067 ms
+\echo '11. Misma actualizacion sin disparadores de usuario'
+11. Misma actualizacion sin disparadores de usuario
+ALTER TABLE producto DISABLE TRIGGER USER;
+ALTER TABLE
+Time: 0.325 ms
+EXPLAIN (ANALYZE, BUFFERS)
+UPDATE producto
+SET stock_disponible = stock_disponible + 1
+WHERE nombre LIKE 'Producto rendimiento %';
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Update on producto  (cost=0.00..6104.55 rows=0 width=0) (actual time=528.907..528.907 rows=0 loops=1)
+   Buffers: shared hit=1287279 dirtied=1420 written=1420
+   ->  Seq Scan on producto  (cost=0.00..6104.55 rows=199887 width=10) (actual time=0.006..16.704 rows=100000 loops=1)
+         Filter: ((nombre)::text ~~ 'Producto rendimiento %'::text)
+         Rows Removed by Filter: 18
+         Buffers: shared hit=3106
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.071 ms
+ Trigger for constraint producto_id_vendedor_fkey: time=768.561 calls=100000
+ Trigger for constraint producto_id_escuela_fkey: time=687.052 calls=100000
+ Trigger for constraint producto_id_categoria_fkey: time=689.297 calls=100000
+ Execution Time: 2694.317 ms
+(13 rows)
+
+Time: 2694.537 ms (00:02.695)
+ALTER TABLE producto ENABLE TRIGGER USER;
+ALTER TABLE
+Time: 0.217 ms
+ROLLBACK;
+ROLLBACK
+Time: 1.473 ms
+ANALYZE producto;
+ANALYZE
+Time: 5.600 ms
+\echo '12. Verificacion final'
+12. Verificacion final
+SELECT COUNT(*) AS productos_originales
+FROM producto;
+ productos_originales 
+----------------------
+                   18
+(1 row)
+
+Time: 7.744 ms
+SELECT COUNT(*) AS registros_auditoria
+FROM auditoria_producto;
+ registros_auditoria 
+---------------------
+                   0
+(1 row)
+
+Time: 8.770 ms
+\timing off
+Timing is off.

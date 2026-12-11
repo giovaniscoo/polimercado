@@ -1,0 +1,226 @@
+\set ON_ERROR_STOP on
+\set PROMPT1 '2026630072 %/%R%# '
+\pset pager off
+Pager usage is off.
+BEGIN;
+BEGIN
+\echo 'ESTADO INICIAL'
+ESTADO INICIAL
+SELECT SUM(inscritos) FROM grupos;
+ sum 
+-----
+  31
+(1 row)
+
+SELECT COUNT(*) FROM inscripciones;
+ count 
+-------
+    31
+(1 row)
+
+SELECT * FROM vista_inconsistencias;
+ id_grupo | registrados | reales 
+----------+-------------+--------
+(0 rows)
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM vista_inconsistencias) THEN
+        RAISE EXCEPTION 'FAIL: Inconsistencias iniciales';
+    END IF;
+END;
+$$;
+DO
+\echo 'PRUEBA A: Insertar inscripcion'
+PRUEBA A: Insertar inscripcion
+INSERT INTO inscripciones (
+    matricula_estudiante,
+    id_grupo,
+    fecha_inscripcion
+)
+VALUES ('2021-003', 1, CURRENT_DATE);
+INSERT 0 1
+SELECT id_grupo, inscritos
+FROM grupos WHERE id_grupo = 1;
+ id_grupo | inscritos 
+----------+-----------
+        1 |         3
+(1 row)
+
+SELECT * FROM vista_inconsistencias;
+ id_grupo | registrados | reales 
+----------+-------------+--------
+(0 rows)
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM vista_inconsistencias) THEN
+        RAISE EXCEPTION 'FAIL: Insercion';
+    END IF;
+
+    RAISE NOTICE 'PASS: Insercion correcta';
+END;
+$$;
+NOTICE:  PASS: Insercion correcta
+DO
+\echo 'PRUEBA B: Eliminar inscripcion'
+PRUEBA B: Eliminar inscripcion
+DELETE FROM inscripciones
+WHERE matricula_estudiante = '2021-003'
+AND id_grupo = 1;
+DELETE 1
+SELECT id_grupo, inscritos
+FROM grupos WHERE id_grupo = 1;
+ id_grupo | inscritos 
+----------+-----------
+        1 |         2
+(1 row)
+
+SELECT * FROM vista_inconsistencias;
+ id_grupo | registrados | reales 
+----------+-------------+--------
+(0 rows)
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM vista_inconsistencias) THEN
+        RAISE EXCEPTION 'FAIL: Eliminacion';
+    END IF;
+
+    RAISE NOTICE 'PASS: Eliminacion correcta';
+END;
+$$;
+NOTICE:  PASS: Eliminacion correcta
+DO
+\echo 'PRUEBA C: Cambiar de grupo'
+PRUEBA C: Cambiar de grupo
+SELECT id_grupo, inscritos
+FROM grupos WHERE id_grupo IN (8,1);
+ id_grupo | inscritos 
+----------+-----------
+        8 |         2
+        1 |         2
+(2 rows)
+
+UPDATE inscripciones
+SET id_grupo = 1
+WHERE id_inscripcion = 30;
+UPDATE 1
+SELECT id_grupo, inscritos
+FROM grupos WHERE id_grupo IN (8,1);
+ id_grupo | inscritos 
+----------+-----------
+        8 |         1
+        1 |         3
+(2 rows)
+
+SELECT * FROM vista_inconsistencias;
+ id_grupo | registrados | reales 
+----------+-------------+--------
+(0 rows)
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM vista_inconsistencias) THEN
+        RAISE EXCEPTION 'FAIL: Cambio de grupo';
+    END IF;
+
+    RAISE NOTICE 'PASS: Cambio de grupo correcto';
+END;
+$$;
+NOTICE:  PASS: Cambio de grupo correcto
+DO
+\echo 'PRUEBA D: Eliminacion en cascada'
+PRUEBA D: Eliminacion en cascada
+SELECT COUNT(*) AS estudiantes_antes
+FROM estudiantes;
+ estudiantes_antes 
+-------------------
+                15
+(1 row)
+
+SELECT COUNT(*) AS inscripciones_antes
+FROM inscripciones;
+ inscripciones_antes 
+---------------------
+                  31
+(1 row)
+
+SELECT *
+FROM inscripciones
+WHERE matricula_estudiante = '2021-003';
+ id_inscripcion | matricula_estudiante | id_grupo | fecha_inscripcion | calificacion_parcial1 | calificacion_parcial2 | calificacion_parcial3 | calificacion_final |  estado  
+----------------+----------------------+----------+-------------------+-----------------------+-----------------------+-----------------------+--------------------+----------
+             31 | 2021-003             |       22 | 2024-08-15        |                  8.50 |                  9.00 |                       |                    | Cursando
+             30 | 2021-003             |        1 | 2024-08-15        |                  8.80 |                  8.50 |                  9.00 |               8.77 | Aprobado
+(2 rows)
+
+DELETE FROM estudiantes
+WHERE matricula = '2021-003';
+DELETE 1
+SELECT COUNT(*) AS estudiantes_despues
+FROM estudiantes;
+ estudiantes_despues 
+---------------------
+                  14
+(1 row)
+
+SELECT COUNT(*) AS inscripciones_despues
+FROM inscripciones;
+ inscripciones_despues 
+-----------------------
+                    29
+(1 row)
+
+SELECT SUM(inscritos) FROM grupos;
+ sum 
+-----
+  29
+(1 row)
+
+SELECT * FROM vista_inconsistencias;
+ id_grupo | registrados | reales 
+----------+-------------+--------
+(0 rows)
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM vista_inconsistencias)
+    OR (SELECT COUNT(*) FROM estudiantes) <> 14
+    OR (SELECT COUNT(*) FROM inscripciones) <> 29
+    THEN
+        RAISE EXCEPTION 'FAIL: Eliminacion en cascada';
+    END IF;
+
+    RAISE NOTICE 'PASS: Eliminacion en cascada correcta';
+END;
+$$;
+NOTICE:  PASS: Eliminacion en cascada correcta
+DO
+ROLLBACK;
+ROLLBACK
+\echo 'ESTADO FINAL RESTAURADO'
+ESTADO FINAL RESTAURADO
+SELECT COUNT(*) AS estudiantes FROM estudiantes;
+ estudiantes 
+-------------
+          15
+(1 row)
+
+SELECT COUNT(*) AS inscripciones FROM inscripciones;
+ inscripciones 
+---------------
+            31
+(1 row)
+
+SELECT SUM(inscritos) FROM grupos;
+ sum 
+-----
+  31
+(1 row)
+
+SELECT * FROM vista_inconsistencias;
+ id_grupo | registrados | reales 
+----------+-------------+--------
+(0 rows)
+
