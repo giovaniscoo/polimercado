@@ -1,0 +1,15 @@
+id_compra,fecha_hora,monto_total,estado_pago,metodo_pago,id_cliente
+1,2026-10-05 09:15:00,115.00,Pagado,Efectivo contra entrega,2
+2,2026-10-06 11:30:00,390.00,Pagado,Transferencia SPEI,3
+3,2026-10-08 13:45:00,320.00,Pagado,Transferencia SPEI,4
+4,2026-10-10 10:20:00,225.00,Pagado,Efectivo contra entrega,5
+5,2026-10-12 15:00:00,200.00,Pagado,Transferencia SPEI,6
+6,2026-10-14 12:10:00,135.00,Pagado,Efectivo contra entrega,7
+7,2026-10-15 14:05:00,120.00,Pagado,Efectivo contra entrega,11
+8,2026-10-18 16:40:00,390.00,Pagado,Transferencia SPEI,12
+9,2026-10-20 11:00:00,170.00,Pagado,Efectivo contra entrega,8
+10,2026-10-22 09:50:00,70.00,Pagado,Efectivo contra entrega,9
+11,2026-10-25 13:15:00,45.00,Pendiente,Acuerdo con vendedor,10
+12,2026-10-27 08:45:00,50.00,Pendiente,Acuerdo con vendedor,13
+13,2026-11-02 10:10:00,430.00,Pagado,Transferencia SPEI,2
+14,2026-11-04 14:30:00,235.00,Pagado,Transferencia SPEI,2

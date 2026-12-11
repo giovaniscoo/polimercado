@@ -1,0 +1,99 @@
+-- Consulta 1: Productos con precio menor a 100
+SELECT id_producto, nombre, precio_venta
+FROM producto
+WHERE precio_venta < 100
+ORDER BY id_producto;
+ id_producto |                   nombre                    | precio_venta 
+-------------+---------------------------------------------+--------------
+           1 | Chilaquiles verdes con pollo                |        45.00
+           2 | Café americano de olla 16 oz                |        25.00
+           6 | Formulario impreso Ecuaciones Diferenciales |        35.00
+           7 | Juego de escuadras profesionales sin bisel  |        95.00
+           8 | Block marquilla A4 30 hojas                 |        65.00
+          11 | Pin metálico Burrito Blanco IPN             |        40.00
+          12 | Lanyard porta credencial guinda ESCOM       |        55.00
+          13 | Sándwich integral de atún y panela          |        38.00
+          14 | Brownie casero de chocolate                 |        22.00
+          16 | Guía resuelta ETS Diseño Digital            |        50.00
+          17 | Portaminas metálico 0.5 mm                  |        75.00
+(11 rows)
+
+-- Consulta 2: Clientes pertenecientes a ESCOM
+SELECT c.id_cliente, c.nombre
+FROM cliente c
+JOIN escuela e
+ON c.id_escuela = e.id_escuela
+WHERE e.nombre = 'ESCOM'
+ORDER BY c.id_cliente;
+ id_cliente |              nombre              
+------------+----------------------------------
+          1 | Antonio Giovanni García Carrasco
+          2 | Mariana López Hernández
+         10 | Daniela Monserrat Flores Reyes
+         11 | Dr. Héctor Manuel Salinas Gómez
+         19 | M. en C. Arturo Domínguez León
+(5 rows)
+
+-- Consulta 3: Productos por categoria
+SELECT cat.id_categoria,
+       cat.nombre,
+       COUNT(p.id_producto) AS productos
+FROM categoria cat
+LEFT JOIN producto p
+ON cat.id_categoria = p.id_categoria
+GROUP BY cat.id_categoria, cat.nombre
+ORDER BY cat.id_categoria;
+ id_categoria |          nombre           | productos 
+--------------+---------------------------+-----------
+            1 | Accesorios y Merch IPN    |         3
+            2 | Asesorías Académicas      |         2
+            3 | Comida y Bebidas          |         4
+            4 | Electrónica y Componentes |         3
+            5 | Libros y Apuntes          |         3
+            6 | Papelería y Dibujo        |         3
+(6 rows)
+
+-- Consulta 4: Clientes sin compras
+SELECT c.id_cliente, c.nombre
+FROM cliente c
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM compra co
+    WHERE co.id_cliente = c.id_cliente
+)
+ORDER BY c.id_cliente;
+ id_cliente |              nombre              
+------------+----------------------------------
+          1 | Antonio Giovanni García Carrasco
+         14 | Dra. Gabriela Jiménez Pacheco
+         15 | Lic. Fernando Aguilar Vázquez
+         16 | Mtro. Oscar Eduardo Campos Trejo
+         17 | Ing. Sofía Alejandra Bravo Núñez
+         18 | Lic. Claudia Verónica Mora Silva
+         19 | M. en C. Arturo Domínguez León
+         20 | Dra. Beatriz Elena Acosta Ponce
+(8 rows)
+
+-- Consulta 5: Vendedores que ofrecen productos
+-- de todas las categorias
+SELECT c.id_cliente AS id_vendedor,
+       c.nombre AS vendedor
+FROM cliente c
+WHERE EXISTS (
+    SELECT 1 FROM categoria
+)
+AND NOT EXISTS (
+    SELECT 1
+    FROM categoria cat
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM producto p
+        WHERE p.id_vendedor = c.id_cliente
+        AND p.id_categoria = cat.id_categoria
+    )
+)
+ORDER BY c.id_cliente;
+ id_vendedor | vendedor 
+-------------+----------
+(0 rows)
+

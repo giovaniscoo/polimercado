@@ -1,0 +1,12 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+tabla	registros
+escuela	26
+categoria	6
+cliente	20
+estudiante	10
+docente_administrativo	10
+producto	18
+compra	14
+detalle_compra	23
+factura	12
+auditoria_producto	0

@@ -1,0 +1,19 @@
+id_producto,id_vendedor,id_escuela,nombre,precio_costo,precio_venta,stock_disponible,es_global,imagen_url,creado_en,id_categoria
+1,1,8,Chilaquiles verdes con pollo,22.00,45.00,15,f,img/chilaquiles.jpg,2026-12-11 02:58:10.455817+00,3
+2,1,8,Café americano de olla 16 oz,10.00,25.00,20,f,img/cafe.jpg,2026-12-11 02:58:10.455817+00,3
+3,3,12,Protoboard 830 puntos + cables jumper,65.00,110.00,8,t,img/protoboard.jpg,2026-12-11 02:58:10.455817+00,4
+4,4,1,Kit Arduino Uno R3 compatible,180.00,280.00,5,t,img/arduino.jpg,2026-12-11 02:58:10.455817+00,4
+5,6,9,Cálculo de una Variable - Stewart 7a ed.,200.00,320.00,3,t,img/stewart.jpg,2026-12-11 02:58:10.455817+00,5
+6,1,8,Formulario impreso Ecuaciones Diferenciales,12.00,35.00,25,f,img/formulario.jpg,2026-12-11 02:58:10.455817+00,5
+7,5,5,Juego de escuadras profesionales sin bisel,55.00,95.00,10,t,img/escuadras.jpg,2026-12-11 02:58:10.455817+00,6
+8,5,5,Block marquilla A4 30 hojas,35.00,65.00,12,f,img/marquilla.jpg,2026-12-11 02:58:10.455817+00,6
+9,6,9,Asesoría 1h Cálculo y Álgebra Lineal,0.00,100.00,10,t,img/asesoria_mate.jpg,2026-12-11 02:58:10.455817+00,2
+10,1,8,Asesoría 1h Programación en C y Estructuras,0.00,120.00,8,t,img/asesoria_c.jpg,2026-12-11 02:58:10.455817+00,2
+11,7,26,Pin metálico Burrito Blanco IPN,18.00,40.00,30,t,img/pin_burrito.jpg,2026-12-11 02:58:10.455817+00,1
+12,10,8,Lanyard porta credencial guinda ESCOM,25.00,55.00,18,f,img/lanyard.jpg,2026-12-11 02:58:10.455817+00,1
+13,8,14,Sándwich integral de atún y panela,19.00,38.00,12,f,img/sandwich.jpg,2026-12-11 02:58:10.455817+00,3
+14,9,22,Brownie casero de chocolate,10.00,22.00,20,f,img/brownie.jpg,2026-12-11 02:58:10.455817+00,3
+15,4,1,Multímetro digital básico DT-830B,90.00,145.00,6,t,img/multimetro.jpg,2026-12-11 02:58:10.455817+00,4
+16,10,8,Guía resuelta ETS Diseño Digital,20.00,50.00,14,f,img/guia_fdd.jpg,2026-12-11 02:58:10.455817+00,5
+17,5,5,Portaminas metálico 0.5 mm,42.00,75.00,9,t,img/portaminas.jpg,2026-12-11 02:58:10.455817+00,6
+18,7,26,Sudadera universitaria guinda talla M,240.00,390.00,4,t,img/sudadera.jpg,2026-12-11 02:58:10.455817+00,1
