@@ -13,166 +13,302 @@
             <img src="img/burritovendedor.jpg" alt="IPN Logo" class="ipn-logo">
             PoliMercado
         </div>
-        <div class="mascot" id="nav-school-name">Cargando...</div>
+        <div class="mascot" style="gap: 12px;">
+            <select id="spa-school-switcher" aria-label="Cambiar escuela sin recargar" class="nav-school-select"></select>
+            <span id="nav-school-name">Cargando...</span>
+        </div>
     </nav>
 
     <main class="view active">
-        <button class="btn btn-outline" onclick="window.location.href='index.html'">← Volver a escuelas</button>
-        <h1 class="text-center" id="page-title">📍 Cargando...</h1>
-        <p class="text-center">¿Qué te gustaría hacer hoy en tu escuela?</p>
-        
-        <div class="btn-container" style="margin-top: 3rem;">
-            <button class="btn btn-large" onclick="document.getElementById('seller-view').style.display='block'; document.getElementById('buyer-view').style.display='none';">
-                📦 Soy Vendedor
-            </button>
-            <button class="btn btn-large btn-outline" onclick="document.getElementById('buyer-view').style.display='block'; document.getElementById('seller-view').style.display='none'; window.triggerBuyerView();">
-                🛍️ Soy Comprador
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.location.href='index.html'">← Volver a escuelas</button>
+            <button type="button" class="btn btn-sm" onclick="window.openCartModal()">
+                🛒 Carrito (<span id="cart-count-badge">0</span>)
             </button>
         </div>
 
-        <!-- Vista Vendedor (Alineada al modelo relacional: CLIENTE + ESTUDIANTE / DOCENTE_ADMINISTRATIVO) -->
-        <div id="seller-view" style="display:none; margin-top: 3rem;">
-            <h2 class="text-center">Publicar un Producto/Servicio</h2>
+        <h1 class="text-center" id="page-title" style="margin-top: 1rem;">📍 Cargando...</h1>
+        <p class="text-center">Gestiona compras, publicaciones, clientes y facturación fiscal en tu unidad académica.</p>
+
+        <!-- Navegación SPA de los 4 módulos del Modelo Relacional -->
+        <div class="btn-container" style="margin-top: 1.75rem;">
+            <button type="button" id="tab-btn-buyer" class="btn btn-outline active-tab" onclick="window.switchMainTab('buyer')">
+                🛍️ Comprar (Catálogo)
+            </button>
+            <button type="button" id="tab-btn-seller" class="btn btn-outline" onclick="window.switchMainTab('seller')">
+                📦 Vender e Inventario
+            </button>
+            <button type="button" id="tab-btn-purchases" class="btn btn-outline" onclick="window.switchMainTab('purchases')">
+                📋 Compras y Pedidos
+            </button>
+            <button type="button" id="tab-btn-invoices" class="btn btn-outline" onclick="window.switchMainTab('invoices')">
+                🧾 Facturación (CFDI)
+            </button>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- MÓDULO 1: COMPRADOR (PRODUCTO + COMPRA + DETALLE_COMPRA)         -->
+        <!-- ================================================================ -->
+        <section id="buyer-view" style="margin-top: 2.5rem;">
+            <h2 class="text-center" id="buyer-title">Mercado</h2>
+            <div class="filters">
+                <input type="text" id="filter-search" oninput="window.filterProducts()" placeholder="Buscar producto..." style="max-width: 280px; padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+                <select id="filter-category" onchange="window.filterProducts()" style="padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+                    <option value="All">Todas las categorías</option>
+                </select>
+            </div>
+            <div class="products-grid" id="products-container"></div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- MÓDULO 2: VENDEDOR (CLIENTE + ESPECIALIZACIÓN + PRODUCTO)        -->
+        <!-- ================================================================ -->
+        <section id="seller-view" style="display:none; margin-top: 2.5rem;">
+            <h2 class="text-center">Publicar un Producto o Servicio</h2>
             <div class="form-card">
                 <form id="seller-form">
-                    <h3 style="margin-top:0;">Tus Datos (Identificación IPN)</h3>
+                    <h3 style="margin-top:0;">1. Identificación del Comerciante / Cliente IPN</h3>
                     <div class="form-group">
-                        <label for="seller-role">Tipo de miembro en la comunidad IPN</label>
+                        <label for="seller-role">Tipo de miembro IPN (Especialización Disjunta y Total)</label>
                         <select id="seller-role" onchange="window.toggleSellerRoleFields()" required>
                             <option value="estudiante" selected>Estudiante (Número de Boleta)</option>
                             <option value="docente_administrativo">Docente / Administrativo (Número de Empleado)</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="seller-name">Tu Nombre Completo</label>
-                        <input type="text" id="seller-name" placeholder="Ej. Juan Pérez" required>
+                        <label for="seller-name">Nombre Completo *</label>
+                        <input type="text" id="seller-name" placeholder="Ej. Juan Pérez" maxlength="100" required>
                     </div>
                     <div class="form-group">
-                        <label for="seller-phone">WhatsApp de contacto</label>
-                        <input type="text" id="seller-phone" placeholder="Ej. 5512345678" required>
+                        <label for="seller-phone">WhatsApp de contacto *</label>
+                        <input type="text" id="seller-phone" placeholder="Ej. 5512345678" maxlength="20" required>
                     </div>
 
-                    <!-- Campos específicos para Estudiante -->
+                    <!-- Subtipo ESTUDIANTE -->
                     <div id="seller-student-fields">
                         <div class="form-group">
-                            <label for="seller-boleta">Número de Boleta</label>
+                            <label for="seller-boleta">Número de Boleta *</label>
                             <input type="text" id="seller-boleta" placeholder="Ej. 2025630123" maxlength="20" required>
                         </div>
                         <div class="form-group">
-                            <label for="seller-carrera">Carrera / Programa Académico</label>
-                            <input type="text" id="seller-carrera" placeholder="Ej. Ing. en Sistemas Computacionales" required>
+                            <label for="seller-carrera">Carrera / Programa Académico *</label>
+                            <input type="text" id="seller-carrera" placeholder="Ej. Ing. en Sistemas Computacionales" maxlength="100" required>
                         </div>
                     </div>
 
-                    <!-- Campos específicos para Docente / Administrativo -->
+                    <!-- Subtipo DOCENTE_ADMINISTRATIVO -->
                     <div id="seller-staff-fields" style="display:none;">
                         <div class="form-group">
-                            <label for="seller-num-empleado">Número de Empleado</label>
+                            <label for="seller-num-empleado">Número de Empleado *</label>
                             <input type="text" id="seller-num-empleado" placeholder="Ej. EMP-10452" maxlength="20">
                         </div>
                         <div class="form-group">
-                            <label for="seller-departamento">Departamento / Academia</label>
-                            <input type="text" id="seller-departamento" placeholder="Ej. Ciencias Básicas">
+                            <label for="seller-departamento">Departamento / Academia (Opcional)</label>
+                            <input type="text" id="seller-departamento" placeholder="Ej. Ciencias Básicas" maxlength="100">
                         </div>
                     </div>
 
                     <hr style="margin: 20px 0; border: 0; border-top: 1px solid var(--borde);">
-                    <h3>Datos del Producto</h3>
+                    <h3>2. Datos del Producto (<code>PRODUCTO</code>)</h3>
                     <div class="form-group">
-                        <label for="prod-img">Foto del producto</label>
-                        <input type="file" id="prod-img" accept="image/*" required>
+                        <label for="prod-img">Foto del producto (Opcional)</label>
+                        <input type="file" id="prod-img" accept="image/*">
                     </div>
                     <div class="form-group">
-                        <label for="prod-name">Nombre del producto o servicio</label>
-                        <input type="text" id="prod-name" placeholder="Ej. Tacos de canasta, Asesorías..." required>
+                        <label for="prod-name">Nombre del producto o servicio *</label>
+                        <input type="text" id="prod-name" placeholder="Ej. Tacos de canasta, Asesorías..." maxlength="100" required>
                     </div>
                     <div class="form-group">
-                        <label for="prod-category">Categoría</label>
+                        <label for="prod-category">Categoría (<code>CATEGORIA</code>) *</label>
                         <select id="prod-category" required>
                             <option value="">Selecciona una categoría</option>
-                            <option value="Comida">Comida</option>
-                            <option value="Servicios">Servicios académicos/técnicos</option>
-                            <option value="Tecnología">Tecnología y Electrónica</option>
-                            <option value="Materiales">Materiales y Libros</option>
-                            <option value="Otros">Otros</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="prod-price">Precio de Venta (MXN)</label>
-                        <input type="number" id="prod-price" min="0" step="0.50" placeholder="Ej. 25.50" required>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="prod-cost">Precio de Costo (MXN) *</label>
+                            <input type="number" id="prod-cost" min="0" step="0.50" placeholder="Ej. 15.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-price">Precio de Venta (MXN) *</label>
+                            <input type="number" id="prod-price" min="0" step="0.50" placeholder="Ej. 25.50" required>
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label for="prod-stock">Stock disponible</label>
+                        <label for="prod-stock">Stock disponible *</label>
                         <input type="number" id="prod-stock" min="1" placeholder="Cantidad" required>
                     </div>
                     <div class="form-group checkbox-group">
                         <input type="checkbox" id="prod-global">
-                        <label for="prod-global" style="margin:0;">Publicar a nivel global (Visible para todas las escuelas del IPN)</label>
+                        <label for="prod-global" style="margin:0;">Publicar a nivel global (Visible para las 26 escuelas del IPN)</label>
                     </div>
                     <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Publicar Artículo</button>
                 </form>
             </div>
-        </div>
 
-        <!-- Vista Comprador -->
-        <div id="buyer-view" style="display:none; margin-top: 3rem;">
-            <h2 class="text-center" id="buyer-title">Mercado</h2>
-            <div class="filters">
-                <select id="filter-category" onchange="window.filterProducts()" style="padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
-                    <option value="All">Todas las categorías</option>
-                    <option value="Comida">Comida</option>
-                    <option value="Servicios">Servicios</option>
-                    <option value="Tecnología">Tecnología</option>
-                    <option value="Materiales">Materiales</option>
-                    <option value="Otros">Otros</option>
-                </select>
+            <!-- Tabla de Inventario del Plantel -->
+            <div class="panel-card" style="margin-top: 2rem;">
+                <h3>Inventario Registrado en este Plantel</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Costo</th>
+                                <th>Venta (Margen)</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="seller-inventory-body"></tbody>
+                    </table>
+                </div>
             </div>
-            <div class="products-grid" id="products-container"></div>
-        </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- MÓDULO 3: HISTORIAL DE COMPRAS (COMPRA + DETALLE_COMPRA)         -->
+        <!-- ================================================================ -->
+        <section id="purchases-view" style="display:none; margin-top: 2.5rem;">
+            <div class="panel-card">
+                <h2 style="margin-top:0;">Historial de Compras y Pedidos (<code>COMPRA</code> + <code>DETALLE_COMPRA</code>)</h2>
+                <p style="color:#555;">Marca una compra como <strong>Pagado</strong> para habilitar su facturación fiscal en el módulo de Facturación.</p>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Fecha y Hora</th>
+                                <th>Cliente IPN</th>
+                                <th>Método Pago</th>
+                                <th>Monto Total</th>
+                                <th>Estado Pago</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchases-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================ -->
+        <!-- MÓDULO 4: FACTURACIÓN A COMERCIANTES / CLIENTES (FACTURA 1:1)    -->
+        <!-- ================================================================ -->
+        <section id="invoices-view" style="display:none; margin-top: 2.5rem;">
+            <div class="two-col-grid">
+                <div class="panel-card">
+                    <h2 style="margin-top:0;">Emitir Factura Fiscal (<code>FACTURA</code>)</h2>
+                    <p style="color:#555; font-size:0.92rem;">
+                        Relación <strong>(1,1) a (1,1)</strong>: solo se muestran compras con estado <strong>Pagado</strong> que aún no cuentan con Folio Fiscal.
+                    </p>
+                    <form id="invoice-form">
+                        <div class="form-group">
+                            <label for="fact-id-compra">Compra Pagada a Facturar (<code>id_compra</code>) *</label>
+                            <select id="fact-id-compra" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fact-rfc">RFC Receptor (<code>varchar(15) NN</code>) *</label>
+                            <input type="text" id="fact-rfc" maxlength="15" placeholder="Ej. GACA071115ABC" style="text-transform: uppercase;" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fact-folio">Folio Fiscal (<code>varchar(58) PK</code>) *</label>
+                            <div style="display:flex; gap:8px;">
+                                <input type="text" id="fact-folio" maxlength="58" required>
+                                <button type="button" id="btn-new-uuid" class="btn btn-outline btn-sm">UUID</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" style="width:100%;">Generar y Registrar Factura</button>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <h2 style="margin-top:0;">Facturas Emitidas</h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Folio Fiscal</th>
+                                    <th>RFC</th>
+                                    <th>Compra</th>
+                                    <th>Cliente</th>
+                                    <th>Total</th>
+                                    <th>Comprobante</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoices-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Modal de Compra (Registra CLIENTE + ESTUDIANTE/DOCENTE + COMPRA + DETALLE_COMPRA) -->
+    <!-- MODAL DE COMPRA DIRECTA (1 PRODUCTO) -->
     <div id="purchase-modal" class="modal-backdrop" style="display:none;">
         <div class="modal-card">
             <div class="modal-header">
-                <h3 style="margin:0;">Confirmar Compra</h3>
+                <h3 style="margin:0;">Confirmar Compra Directa</h3>
                 <button type="button" class="modal-close" onclick="window.closePurchaseModal()">✕</button>
             </div>
             <p id="purchase-summary" style="color:#555; margin-bottom: 1rem;"></p>
             <form id="purchase-form">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="buyer-qty">Cantidad *</label>
+                        <input type="number" id="buyer-qty" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="buyer-metodo-pago">Método de Pago *</label>
+                        <select id="buyer-metodo-pago" required>
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Transferencia">Transferencia</option>
+                            <option value="Tarjeta">Tarjeta</option>
+                            <option value="Acuerdo con vendedor">Acuerdo con vendedor</option>
+                        </select>
+                    </div>
+                </div>
                 <div class="form-group">
-                    <label for="buyer-role">Tipo de miembro IPN</label>
+                    <label for="buyer-estado-pago">Estado de Pago *</label>
+                    <select id="buyer-estado-pago" required>
+                        <option value="Pendiente">Pendiente (Contra entrega)</option>
+                        <option value="Pagado">Pagado (Liquidado ahora)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="buyer-role">Tipo de miembro IPN *</label>
                     <select id="buyer-role" onchange="window.toggleBuyerRoleFields()" required>
                         <option value="estudiante" selected>Estudiante (Número de Boleta)</option>
                         <option value="docente_administrativo">Docente / Administrativo (Número de Empleado)</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="buyer-name">Tu Nombre Completo</label>
-                    <input type="text" id="buyer-name" placeholder="Ej. María López" required>
+                    <label for="buyer-name">Tu Nombre Completo *</label>
+                    <input type="text" id="buyer-name" placeholder="Ej. María López" maxlength="100" required>
                 </div>
                 <div class="form-group">
-                    <label for="buyer-phone">Tu WhatsApp</label>
-                    <input type="text" id="buyer-phone" placeholder="Ej. 5598765432" required>
+                    <label for="buyer-phone">Tu WhatsApp *</label>
+                    <input type="text" id="buyer-phone" placeholder="Ej. 5598765432" maxlength="20" required>
                 </div>
                 <div id="buyer-student-fields">
                     <div class="form-group">
-                        <label for="buyer-boleta">Tu Número de Boleta</label>
+                        <label for="buyer-boleta">Tu Número de Boleta *</label>
                         <input type="text" id="buyer-boleta" placeholder="Ej. 2025630456" maxlength="20" required>
                     </div>
                     <div class="form-group">
-                        <label for="buyer-carrera">Tu Carrera</label>
-                        <input type="text" id="buyer-carrera" placeholder="Ej. Ing. en Sistemas Computacionales" required>
+                        <label for="buyer-carrera">Tu Carrera *</label>
+                        <input type="text" id="buyer-carrera" placeholder="Ej. Ing. en Sistemas Computacionales" maxlength="100" required>
                     </div>
                 </div>
                 <div id="buyer-staff-fields" style="display:none;">
                     <div class="form-group">
-                        <label for="buyer-num-empleado">Tu Número de Empleado</label>
+                        <label for="buyer-num-empleado">Tu Número de Empleado *</label>
                         <input type="text" id="buyer-num-empleado" placeholder="Ej. EMP-20891" maxlength="20">
                     </div>
                     <div class="form-group">
-                        <label for="buyer-departamento">Tu Departamento</label>
-                        <input type="text" id="buyer-departamento" placeholder="Ej. Ingeniería en Sistemas">
+                        <label for="buyer-departamento">Tu Departamento (Opcional)</label>
+                        <input type="text" id="buyer-departamento" placeholder="Ej. Ingeniería en Sistemas" maxlength="100">
                     </div>
                 </div>
                 <div class="btn-container" style="margin-top: 1rem;">
@@ -183,7 +319,110 @@
         </div>
     </div>
 
-    <script type="module" src="app.js"></script>
+    <!-- MODAL DE CARRITO MULTI-PRODUCTO (MÚLTIPLES RENGLONES EN DETALLE_COMPRA) -->
+    <div id="cart-modal" class="modal-backdrop" style="display:none;">
+        <div class="modal-card" style="max-width: 620px;">
+            <div class="modal-header">
+                <h3 style="margin:0;">🛒 Carrito de Compra (Múltiples Renglones)</h3>
+                <button type="button" class="modal-close" onclick="window.closeCartModal()">✕</button>
+            </div>
+
+            <div class="table-responsive" style="margin-bottom: 1rem;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>P. Unit</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-table-body"></tbody>
+                </table>
+            </div>
+            <p style="text-align:right; font-size:1.1rem; color:var(--guinda);">
+                Total Carrito: <strong id="cart-total-amount">$0.00</strong>
+            </p>
+
+            <form id="cart-checkout-form">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="cart-metodo-pago">Método de Pago *</label>
+                        <select id="cart-metodo-pago" required>
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Transferencia">Transferencia</option>
+                            <option value="Tarjeta">Tarjeta</option>
+                            <option value="Acuerdo con vendedor">Acuerdo con vendedor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cart-estado-pago">Estado de Pago *</label>
+                        <select id="cart-estado-pago" required>
+                            <option value="Pagado">Pagado</option>
+                            <option value="Pendiente">Pendiente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cart-role">Tipo de miembro IPN *</label>
+                    <select id="cart-role" onchange="window.toggleCartRoleFields()" required>
+                        <option value="estudiante" selected>Estudiante (Boleta)</option>
+                        <option value="docente_administrativo">Docente / Administrativo (Núm. Empleado)</option>
+                    </select>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="cart-name">Nombre Completo *</label>
+                        <input type="text" id="cart-name" maxlength="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cart-phone">WhatsApp *</label>
+                        <input type="text" id="cart-phone" maxlength="20" required>
+                    </div>
+                </div>
+                <div id="cart-student-fields" class="form-row-2">
+                    <div class="form-group">
+                        <label for="cart-boleta">Boleta *</label>
+                        <input type="text" id="cart-boleta" maxlength="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cart-carrera">Carrera *</label>
+                        <input type="text" id="cart-carrera" maxlength="100" required>
+                    </div>
+                </div>
+                <div id="cart-staff-fields" class="form-row-2" style="display:none;">
+                    <div class="form-group">
+                        <label for="cart-num-empleado">Núm. Empleado *</label>
+                        <input type="text" id="cart-num-empleado" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="cart-departamento">Departamento</label>
+                        <input type="text" id="cart-departamento" maxlength="100">
+                    </div>
+                </div>
+                <div class="btn-container">
+                    <button type="button" class="btn btn-outline" onclick="window.closeCartModal()">Seguir comprando</button>
+                    <button type="submit" class="btn">Confirmar Compra Completa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE TICKET / FACTURA FISCAL IMPRIMIBLE -->
+    <div id="receipt-modal" class="modal-backdrop" style="display:none;">
+        <div class="modal-card" style="max-width: 660px;">
+            <div id="receipt-content"></div>
+            <div class="btn-container no-print" style="margin-top: 1.25rem;">
+                <button type="button" class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+                <button type="button" class="btn btn-outline" onclick="window.closeReceiptModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOASTS -->
+    <div id="toast-container" class="toast-container"></div>
+
     <script type="module">
         import { initSchoolPage } from './app.js';
         document.addEventListener("DOMContentLoaded", () => {

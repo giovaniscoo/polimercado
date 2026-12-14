@@ -20,19 +20,27 @@
 
     <main class="view active" id="home-view">
         <h1 class="text-center">¡Bienvenido a PoliMercado!</h1>
-        <p class="text-center">El punto de encuentro para comprar y vender en el Instituto Politécnico Nacional.</p>
-        <h2 class="text-center" style="margin-top: 2rem; color: var(--guinda);">Nivel Superior</h2>
-        
+        <p class="text-center">El punto de encuentro para comprar, vender y facturar en el Instituto Politécnico Nacional.</p>
+
+        <div class="search-school-bar">
+            <input type="text" id="school-search-input" placeholder="Buscar plantel IPN (ej. ESCOM, UPIITA, UPIICSA, ESIME...)" aria-label="Buscar plantel IPN">
+        </div>
+
+        <h2 class="text-center" style="margin-top: 1.5rem; color: var(--guinda);">Nivel Superior (26 Unidades Académicas)</h2>
+
         <div class="school-grid" id="schools-container">
-            <!-- Renderizado dinámico desde app.js -->
+            <!-- Renderizado dinámico SPA desde app.js -->
         </div>
     </main>
 
-    <script type="module" src="app.js"></script>
     <script type="module">
         import { renderSchoolsGrid } from './app.js';
         document.addEventListener("DOMContentLoaded", () => {
             renderSchoolsGrid();
+            const searchInput = document.getElementById('school-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => renderSchoolsGrid(e.target.value));
+            }
         });
     </script>
 </body>
