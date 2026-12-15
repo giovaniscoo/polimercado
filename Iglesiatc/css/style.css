@@ -1,0 +1,568 @@
+:root{--navy:#101b30;--navy2:#192b44;--gold:#d3ae70;--cream:#f8f6f1;--ink:#192638;--muted:#657184}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}a{color:inherit}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:10;background:white;padding:.5rem}.site-header{background:var(--navy);color:white}.identity{max-width:1100px;margin:auto;display:grid;grid-template-columns:100px minmax(0,1fr) 100px;align-items:center;gap:1.2rem;padding:1rem 1.25rem}.brand-logo{width:100%;height:104px;object-fit:contain}.brand-title{text-align:center;display:flex;flex-direction:column;gap:.4rem}.brand-title span,.brand-title small,.eyebrow{color:var(--gold);letter-spacing:.17em;font-size:.75rem;font-weight:700}.brand-title strong{font-family:Georgia,serif;font-size:clamp(1.3rem,3.5vw,2.4rem);letter-spacing:.035em}.brand-title small{color:#dbe2ed}.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.2rem;border-top:1px solid #ffffff22;padding:.5rem}.nav a{padding:.7rem 1rem;border-radius:5px;text-decoration:none;font-weight:600;font-size:.9rem;transition:background .2s,color .2s}.nav a:hover,.nav a:focus-visible,.nav a.active{background:var(--gold);color:var(--navy)}.hero{background:linear-gradient(125deg,#101b30f5,#263b59e8),radial-gradient(circle at 80% 10%,#d3ae70,transparent 60%);color:white;min-height:430px;display:flex;align-items:center}.hero-inner{max-width:1100px;width:100%;margin:auto;padding:5rem 1.5rem}.hero h1{font-family:Georgia,serif;font-size:clamp(2.3rem,6vw,4.2rem);max-width:680px;line-height:1.12;margin:.8rem 0 1rem}.hero p:not(.eyebrow){color:#dce5ef;max-width:620px;line-height:1.7}.button{display:inline-block;background:var(--gold);color:var(--navy);padding:.9rem 1.25rem;border-radius:6px;font-weight:800;text-decoration:none;margin-top:1rem;transition:transform .2s,background .2s}.button:hover{transform:translateY(-3px);background:#f2d29b}.section{padding:4.5rem max(1.3rem,calc((100vw - 1100px)/2))}.section.alt{background:var(--cream)}.section-heading{margin-bottom:2rem}.section-heading h2{font-family:Georgia,serif;font-size:clamp(2rem,4vw,2.8rem);margin:.4rem 0}.section-heading>p:last-child{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1rem}.card{background:white;border:1px solid #e4e8ec;border-radius:12px;padding:1.4rem;box-shadow:0 8px 30px #0f20300b;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px #0f20301c}.card-number{color:#a37c3e;font-size:.75rem;font-weight:800;letter-spacing:.1em}.card h3{margin:.65rem 0;font-size:1.08rem}.card p{color:var(--muted);margin:0}.visit-list{display:grid;gap:.7rem}.visit{display:flex;align-items:center;gap:1rem;background:white;border:1px solid #e4e8ec;border-radius:10px;padding:1rem}.visit-index{display:grid;place-items:center;min-width:40px;height:40px;border-radius:8px;background:var(--navy);color:var(--gold);font-weight:800}.visit strong{flex:1}.status{font-size:.8rem;background:#fff0d6;color:#8b6018;border-radius:20px;padding:.4rem .65rem;font-weight:700}.note{font-size:.85rem;color:var(--muted);margin-top:1.3rem}.coming{border:1px dashed #c3cbd6;border-radius:12px;padding:2rem;text-align:center;color:var(--muted)}.coming span{font-size:2.5rem;color:#aa8750}footer{background:var(--navy);color:#dbe2ed;text-align:center;padding:2rem 1rem;font-size:.85rem}@media(max-width:600px){.identity{grid-template-columns:65px minmax(0,1fr) 65px;gap:.4rem;padding:.9rem .6rem}.brand-logo{height:76px}.brand-title span,.brand-title small{font-size:.52rem;letter-spacing:.08em}.brand-title strong{font-size:1.15rem}.nav a{padding:.65rem .55rem;font-size:.79rem}.hero-inner{padding:3.5rem 1.3rem}.visit{flex-wrap:wrap}.status{margin-left:3.5rem}}
+
+/* Programa 2: directorio y orden de culto */
+.center-action{text-align:center;margin:2rem 0 0}.card-link{display:inline-block;margin-top:1.1rem;color:#80591e;font-weight:800;text-decoration:none}.card-link:hover,.card-link:focus-visible{text-decoration:underline;color:#14233b}.subhero{background:linear-gradient(115deg,#101b30,#263c59);color:white;text-align:center;padding:4.5rem 1.3rem}.subhero h1{font-family:Georgia,serif;font-size:clamp(2.5rem,5vw,4rem);margin:.6rem 0}.subhero>p:last-child{color:#dce5ef;max-width:650px;margin:0 auto;line-height:1.6}.search-label{display:block;font-weight:700;margin-bottom:.6rem}.search-input{width:100%;max-width:540px;padding:.95rem 1rem;border:1px solid #bbc5d2;border-radius:9px;font:inherit;outline-offset:3px}.search-input:focus{border-color:#ac813f;box-shadow:0 0 0 3px #d3ae7040}.search-count{color:var(--muted);font-size:.9rem}.church-card{display:flex;flex-direction:column;align-items:flex-start}.church-card h3{flex:1}.church-card.is-selected{border-color:#d3ae70;box-shadow:0 0 0 2px #d3ae7030}.card-button{border:0;background:none;padding:0;cursor:pointer;font:inherit;font-weight:800}.empty-result{color:var(--muted);padding:2rem;text-align:center}.program-panel{background:white;border:1px solid #e3e6ec;border-radius:16px;padding:clamp(1.2rem,3vw,2.3rem);max-width:850px;box-shadow:0 10px 30px #14233b0d}.program-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #e4e8ec;padding-bottom:1.3rem}.program-top h3{font-family:Georgia,serif;font-size:clamp(1.35rem,3vw,2rem);margin:.4rem 0}.button-small{border:0;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer;margin:0;white-space:nowrap}.program-steps{padding:0;margin:0;list-style:none}.program-step{display:flex;align-items:center;gap:1rem;padding:1.15rem 0;border-bottom:1px solid #e9ecf0}.step-number{flex:none;display:grid;place-items:center;width:42px;height:42px;background:var(--navy);color:var(--gold);border-radius:9px;font-weight:800}.step-details{display:flex;flex-direction:column;gap:.35rem}.step-details strong{font-size:1rem}.step-details span{color:#58687c}.program-note{color:var(--muted);font-size:.85rem;margin:1.5rem 0 0}@media(max-width:600px){.program-top{align-items:flex-start;flex-direction:column}.button-small{width:100%;text-align:center}.subhero{padding:3rem 1rem}}@media print{.site-header,.subhero,.search-label,.search-input,.search-count,#directory,.program-top button,.program-note,footer,.section-heading{display:none!important}.section{padding:0}.section:not(:has(.program-panel)){display:none}.program-panel{box-shadow:none;border:none;max-width:none}.program-top{display:block}.program-step{break-inside:avoid}}
+
+/* Programa 3 — Calendario y ciclos */
+.toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:.8rem;margin-bottom:1.5rem}.toolbar label,.day-panel label{display:flex;flex-direction:column;gap:.4rem;font-weight:700;font-size:.9rem}.toolbar select,.day-panel select,.day-panel input{padding:.75rem;border:1px solid #c7cfda;border-radius:8px;background:white;font:inherit;min-width:0}.toolbar .button{margin:0;cursor:pointer;border:0}.button.secondary{background:#e9edf2}.file-label{background:#edf1f5;border-radius:7px;padding:.75rem;cursor:pointer}.file-label input{max-width:185px;font-size:.72rem}.stats{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem}.stat{border:1px solid #e0e6ec;border-radius:10px;padding:1rem 1.4rem;background:#fff;flex:1;min-width:140px}.stat strong{font-size:1.5rem;display:block;color:var(--navy)}.stat span{color:var(--muted);font-size:.83rem}.calendar-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:1.25rem}.calendar-shell,.day-panel{border:1px solid #e1e6ed;border-radius:14px;background:#fff;padding:1.2rem;box-shadow:0 8px 25px #0e213009}.calendar-head{display:flex;align-items:center;justify-content:space-between}.calendar-head h3{text-transform:capitalize;font-family:Georgia,serif;font-size:1.5rem}.calendar-head button{background:var(--navy);color:white;border:0;border-radius:7px;width:40px;height:40px;cursor:pointer;font-size:1.7rem}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}.weekday{text-align:center;color:var(--muted);font-size:.8rem;padding:.5rem 0}.calendar-day{border:1px solid #e3e8ee;border-radius:9px;background:#f9fafb;min-height:62px;padding:.45rem;cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:.35rem}.calendar-day:hover,.calendar-day:focus-visible{border-color:#b88d4a;background:#fff6e7}.calendar-day.selected{outline:2px solid #b88d4a;background:#fff8ed}.calendar-day.has-visit .day-dot{width:8px;height:8px;border-radius:50%;background:#b88d4a}.calendar-day .day-number{font-weight:700}.calendar-blank{min-height:62px}.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;color:var(--muted);font-size:.8rem;margin-top:1rem}.day-panel h3{font-family:Georgia,serif;margin-top:0}.day-panel form{display:grid;gap:1rem;margin-top:1rem}.day-panel .button{border:0;cursor:pointer;margin:0}.day-event{background:#f7f5ef;border:1px solid #eee0c9;border-radius:9px;padding:.8rem;margin:.7rem 0}.day-event strong{display:block}.day-event small{color:var(--muted)}.cycle-row{display:flex;align-items:center;gap:1rem;background:white;border:1px solid #e3e8ee;border-radius:10px;padding:1rem}.cycle-row .row-title{flex:1}.cycle-row .row-title strong{display:block}.cycle-row .row-title small{color:var(--muted)}.cycle-actions{display:flex;gap:.4rem;flex-wrap:wrap}.cycle-actions button,.day-event button{cursor:pointer;border:1px solid #cdd4de;border-radius:7px;padding:.45rem .6rem;background:white;font:inherit}.cycle-actions button:disabled{opacity:.35;cursor:not-allowed}.cycle-actions .done{background:#e1f3e8;color:#17613d}.cycle-actions .pending{background:#fff1d8;color:#845b17}.notice{color:#8c5417}.calendar-day:focus-visible,.cycle-actions button:focus-visible{outline:3px solid #b88d4a}@media(max-width:780px){.calendar-layout{grid-template-columns:1fr}.calendar-day,.calendar-blank{min-height:48px}.cycle-row{flex-wrap:wrap}.cycle-actions{width:100%}}@media(max-width:430px){.calendar-shell{padding:.6rem}.calendar-grid{gap:2px}.calendar-day,.calendar-blank{min-height:42px}.calendar-day{padding:.2rem}.weekday{font-size:.68rem}}@media print{.toolbar,.calendar-layout,.cycle-actions{display:none!important}}
+
+/* Corrección visual 3.1: calendario */
+#contenido .toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:14px;background:#f8f6f1;border:1px solid #e7e1d6;border-radius:16px;padding:20px;margin:22px 0}
+#contenido .toolbar label{display:flex;flex-direction:column;gap:8px;flex:1 1 190px}
+#contenido .toolbar select,#contenido .toolbar input{max-width:100%;min-height:44px}
+#contenido .toolbar .button{min-height:44px;border-radius:9px}
+#contenido .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 28px}
+#contenido .stat{background:#fff;border:1px solid #e4e8ee;border-radius:15px;padding:23px;box-shadow:0 8px 20px #14233b0a;display:flex;flex-direction:column;gap:6px}
+#contenido .stat strong{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;color:#101b30}
+#contenido .stat span{font-size:.9rem;color:#657184}
+#contenido .calendar-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;align-items:start}
+#contenido .calendar-shell,#contenido .day-panel{min-width:0;background:#fff;border:1px solid #e4e8ee;border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 12px 35px #14233b0a}
+#contenido .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+#contenido .calendar-head h3{margin:0;font-family:Georgia,serif;font-size:clamp(1.15rem,2vw,1.6rem);text-align:center}
+#contenido .calendar-head button{flex:none;background:#101b30;color:#d3ae70;border:0;border-radius:10px;width:42px;height:42px;font-size:1.5rem;cursor:pointer}
+#contenido .calendar-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px;width:100%}
+#contenido .weekday{display:flex;justify-content:center;align-items:center;min-width:0;padding:9px 0;color:#657184;font-weight:700;font-size:.83rem}
+#contenido .calendar-blank{min-height:52px}
+#contenido .calendar-day{width:100%;min-width:0;min-height:65px;border:1px solid #e4e8ee;border-radius:10px;background:#f9fafb;padding:9px;text-align:left;display:flex;flex-direction:column;gap:7px;cursor:pointer;font:inherit;color:#192638}
+#contenido .calendar-day:hover{border-color:#d3ae70;background:#fff7ea}
+#contenido .calendar-day.selected{outline:2px solid #b88d4a;background:#fff8ed}
+#contenido .calendar-day .day-number{font-weight:750}
+#contenido .day-dot{display:block;width:8px;height:8px;border-radius:50%;background:#b88d4a}
+#contenido .legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px;color:#657184;font-size:.82rem}
+#contenido .day-panel form{display:grid;gap:14px;margin-top:20px}
+#contenido .day-panel label{display:flex;flex-direction:column;gap:7px;font-weight:650}
+#contenido .day-panel select,#contenido .day-panel input{width:100%;padding:12px;border:1px solid #c7cfda;border-radius:9px;font:inherit;background:white}
+#contenido .day-panel .button{margin:0;border:0;cursor:pointer}
+#contenido .file-label input{max-width:100%;font-size:.8rem}
+@media(max-width:850px){#contenido .calendar-layout{grid-template-columns:1fr}}
+@media(max-width:600px){#contenido .stats{gap:8px}#contenido .stat{padding:14px 9px}#contenido .stat span{font-size:.7rem}#contenido .calendar-shell,#contenido .day-panel{padding:14px}#contenido .calendar-grid{gap:3px}#contenido .calendar-day{min-height:48px;padding:5px;border-radius:6px}#contenido .calendar-blank{min-height:48px}}
+
+
+/* ========================================
+   INTEGRANTES LVD - TARJETAS INTERACTIVAS
+   ======================================== */
+
+#integrantes #member-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+#integrantes .lvd-member-card {
+  --member-color: #3974c8;
+  --member-light: #e6f0ff;
+
+  border: 1px solid var(--member-color);
+  border-top: 7px solid var(--member-color);
+  border-radius: 18px;
+  padding: 22px;
+  background: #ffffff;
+  color: #14233b;
+  box-shadow: 0 6px 20px rgba(12, 29, 54, .07);
+  transition: transform .25s ease, box-shadow .25s ease;
+  overflow: hidden;
+}
+
+#integrantes .lvd-member-card:nth-child(1) {
+  --member-color: #3974c8;
+  --member-light: #e6f0ff;
+}
+
+#integrantes .lvd-member-card:nth-child(2) {
+  --member-color: #649e53;
+  --member-light: #eaf6e4;
+}
+
+#integrantes .lvd-member-card:nth-child(3) {
+  --member-color: #009e94;
+  --member-light: #e0f7f3;
+}
+
+#integrantes .lvd-member-card:nth-child(4) {
+  --member-color: #ba8740;
+  --member-light: #fff3de;
+}
+
+#integrantes .lvd-member-card:nth-child(5) {
+  --member-color: #8063b7;
+  --member-light: #f0eafa;
+}
+
+#integrantes .lvd-member-card:hover,
+#integrantes .lvd-member-card:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(12, 29, 54, .15);
+}
+
+#integrantes .lvd-member-card .card-number {
+  display: inline-block;
+  padding: 8px 13px;
+  background: var(--member-light);
+  color: var(--member-color);
+  border-radius: 10px;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+
+#integrantes .lvd-member-card h3 {
+  margin: 18px 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: #14233b;
+}
+
+#integrantes .lvd-member-details {
+  border-top: 1px solid #e3e8ef;
+  padding-top: 15px;
+}
+
+#integrantes .lvd-member-details summary {
+  cursor: pointer;
+  color: var(--member-color);
+  font-weight: 700;
+  padding: 8px 0;
+  line-height: 1.5;
+}
+
+#integrantes .lvd-member-details summary:focus-visible {
+  outline: 3px solid var(--member-color);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+#integrantes .lvd-member-functions {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--member-light);
+  border-radius: 12px;
+  font-size: .92rem;
+  line-height: 1.75;
+  color: #223047;
+}
+
+#integrantes .lvd-member-functions p {
+  margin: 0 0 12px;
+}
+
+#integrantes .lvd-member-functions p:last-child {
+  margin-bottom: 0;
+}
+
+/* Despliegue al pasar el cursor */
+@media (hover: hover) and (pointer: fine) {
+  #integrantes .lvd-member-details:not([open]):hover
+  .lvd-member-functions {
+    display: block;
+  }
+}
+
+/* Botón de cambio de colores */
+#integrantes .lvd-theme-button {
+  margin-top: 18px;
+  cursor: pointer;
+}
+
+/* Tema alternativo */
+#integrantes.lvd-colorido {
+  background: linear-gradient(
+    135deg,
+    #eaf1ff 0%,
+    #f6efff 50%,
+    #fff3e4 100%
+  );
+}
+
+#integrantes.lvd-colorido .lvd-member-card {
+  background: var(--member-light);
+  border-width: 2px;
+  border-top-width: 8px;
+}
+
+#integrantes.lvd-colorido .lvd-member-functions {
+  background: #ffffff;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  #integrantes #member-list {
+    grid-template-columns: 1fr;
+  }
+
+  #integrantes .lvd-member-card {
+    padding: 18px;
+  }
+
+  #integrantes .lvd-member-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #integrantes .lvd-member-card {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   LVD - TRES TEMAS GENERALES DEL PORTAL
+   ========================================= */
+
+/* Tema 1: Azul imperial y dorado (original) */
+:root,
+html[data-theme="imperial"] {
+  --navy: #101b30;
+  --navy2: #192b44;
+  --gold: #d3ae70;
+  --cream: #f8f6f1;
+  --ink: #192638;
+  --muted: #657184;
+
+  --theme-hero-start: #101b30;
+  --theme-hero-end: #263b59;
+  --theme-link: #80591e;
+  --theme-hover: #f2d29b;
+  --theme-soft: #fff7ea;
+  --theme-soft-border: #eee0c9;
+  --theme-selected: #b88d4a;
+  --theme-badge: #fff0d6;
+  --theme-badge-text: #8b6018;
+}
+
+/* Tema 2: Verde esmeralda y champán */
+html[data-theme="esmeralda"] {
+  --navy: #123d36;
+  --navy2: #20554a;
+  --gold: #d8bb82;
+  --cream: #f1f5f0;
+  --ink: #20342f;
+  --muted: #63766f;
+
+  --theme-hero-start: #123d36;
+  --theme-hero-end: #286052;
+  --theme-link: #326b56;
+  --theme-hover: #eddbb2;
+  --theme-soft: #eef8f1;
+  --theme-soft-border: #cce6d5;
+  --theme-selected: #3c876c;
+  --theme-badge: #e2f2e6;
+  --theme-badge-text: #276444;
+}
+
+/* Tema 3: Borgoña y oro rosa */
+html[data-theme="borgona"] {
+  --navy: #482737;
+  --navy2: #633849;
+  --gold: #e2b6a5;
+  --cream: #f9f1f3;
+  --ink: #392832;
+  --muted: #786873;
+
+  --theme-hero-start: #482737;
+  --theme-hero-end: #744456;
+  --theme-link: #934d67;
+  --theme-hover: #f2d5ca;
+  --theme-soft: #fff0f3;
+  --theme-soft-border: #edcdd6;
+  --theme-selected: #a75e79;
+  --theme-badge: #f7e3e9;
+  --theme-badge-text: #83405a;
+}
+
+/* Transiciones suaves */
+body,
+.site-header,
+footer,
+.section.alt,
+.hero,
+.subhero,
+.button,
+.visit-index,
+.step-number {
+  transition:
+    background-color .3s ease,
+    color .3s ease,
+    border-color .3s ease;
+}
+
+/* Encabezado, fondos y botones */
+html[data-theme] .site-header,
+html[data-theme] footer {
+  background: var(--navy);
+}
+
+html[data-theme] .section.alt {
+  background: var(--cream);
+}
+
+html[data-theme] .hero {
+  background:
+    linear-gradient(
+      125deg,
+      var(--theme-hero-start),
+      var(--theme-hero-end)
+    );
+}
+
+html[data-theme] .subhero {
+  background:
+    linear-gradient(
+      115deg,
+      var(--theme-hero-start),
+      var(--theme-hero-end)
+    );
+}
+
+html[data-theme] .button:not(.secondary) {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+html[data-theme] .button:not(.secondary):hover {
+  background: var(--theme-hover);
+}
+
+html[data-theme] .nav a:hover,
+html[data-theme] .nav a:focus-visible,
+html[data-theme] .nav a.active {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* Tarjetas generales e iglesias */
+html[data-theme] .card:not(.lvd-member-card) {
+  border-color: var(--theme-soft-border);
+}
+
+html[data-theme] .card:not(.lvd-member-card) .card-number {
+  color: var(--theme-link);
+}
+
+html[data-theme] .card-link {
+  color: var(--theme-link);
+}
+
+html[data-theme] .card-link:hover {
+  color: var(--navy);
+}
+
+html[data-theme] .church-card.is-selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--theme-soft-border);
+}
+
+html[data-theme] .search-input:focus {
+  border-color: var(--theme-selected);
+  box-shadow: 0 0 0 3px var(--theme-soft-border);
+}
+
+/* Visitas */
+html[data-theme] .visit-index,
+html[data-theme] .step-number {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+html[data-theme] .visit .status {
+  background: var(--theme-badge);
+  color: var(--theme-badge-text);
+}
+
+/* Calendario */
+html[data-theme] .calendar-head button,
+html[data-theme] #contenido .calendar-head button {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+html[data-theme] .calendar-day:hover,
+html[data-theme] #contenido .calendar-day:hover {
+  border-color: var(--theme-selected);
+  background: var(--theme-soft);
+}
+
+html[data-theme] .calendar-day.selected,
+html[data-theme] #contenido .calendar-day.selected {
+  outline-color: var(--theme-selected);
+  background: var(--theme-soft);
+}
+
+html[data-theme] .day-dot,
+html[data-theme] #contenido .day-dot {
+  background: var(--theme-selected);
+}
+
+html[data-theme] #contenido .stat strong {
+  color: var(--navy);
+}
+
+html[data-theme] #contenido .toolbar {
+  background: var(--cream);
+  border-color: var(--theme-soft-border);
+}
+
+html[data-theme] .day-event {
+  background: var(--theme-soft);
+  border-color: var(--theme-soft-border);
+}
+
+html[data-theme] .cycle-actions .pending {
+  background: var(--theme-badge);
+  color: var(--theme-badge-text);
+}
+
+html[data-theme] .calendar-day:focus-visible,
+html[data-theme] .cycle-actions button:focus-visible {
+  outline-color: var(--theme-selected);
+}
+
+/* =========================================
+   SELECTOR DE TEMAS
+   ========================================= */
+
+.lvd-theme-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lvd-theme-trigger {
+  appearance: none;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  padding: .7rem 1rem;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lvd-theme-trigger:hover,
+.lvd-theme-trigger:focus-visible {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.lvd-theme-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 100;
+  width: min(310px, 90vw);
+  padding: 14px;
+  background: #fff;
+  color: #192638;
+  border: 1px solid #e2e6ec;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .18);
+  text-align: left;
+}
+
+.lvd-theme-menu[hidden] {
+  display: none !important;
+}
+
+.lvd-theme-menu-title {
+  display: block;
+  margin: 0 0 12px;
+  color: #192638;
+  font-size: .95rem;
+}
+
+.lvd-theme-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: white;
+  color: #192638;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lvd-theme-option:hover,
+.lvd-theme-option:focus-visible {
+  background: #f2f4f7;
+}
+
+.lvd-theme-option[aria-pressed="true"] {
+  border-color: var(--theme-selected);
+  background: var(--theme-soft);
+}
+
+.lvd-theme-swatches {
+  display: flex;
+  flex: none;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.lvd-theme-swatches span {
+  display: block;
+  width: 20px;
+  height: 28px;
+}
+
+.lvd-theme-option-label {
+  flex: 1;
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+.lvd-theme-check {
+  font-weight: 900;
+  color: var(--theme-link);
+}
+
+/* En pantallas pequeñas */
+@media (max-width: 600px) {
+  .lvd-theme-control {
+    position: static;
+  }
+
+  .lvd-theme-menu {
+    position: fixed;
+    top: auto;
+    bottom: 20px;
+    left: 5vw;
+    right: 5vw;
+    width: 90vw;
+    max-height: 65vh;
+    overflow-y: auto;
+  }
+
+  .lvd-theme-trigger {
+    padding: .65rem .75rem;
+    font-size: .8rem;
+  }
+}
+
+/* No modificar los colores de integrantes */
+#integrantes .lvd-member-card {
+  color: #14233b;
+}
+
+#integrantes .lvd-member-card h3 {
+  color: #14233b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .site-header,
+  footer,
+  .section.alt,
+  .hero,
+  .subhero,
+  .button,
+  .visit-index,
+  .step-number {
+    transition: none;
+  }
+}
