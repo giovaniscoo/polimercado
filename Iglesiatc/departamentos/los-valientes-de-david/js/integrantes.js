@@ -62,7 +62,7 @@ function decorarIntegrantes() {
     tarjeta.classList.add("lvd-member-card");
 
     cargoOriginal.textContent = cargo;
-    nombreOriginal.textContent = informacion.nombre;
+  
 
     const detalles = document.createElement("details");
     detalles.className = "lvd-member-details";

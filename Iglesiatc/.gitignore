@@ -1,0 +1,30 @@
+# Archivos del sistema macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Configuraciones locales
+.vscode/
+.idea/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Respaldos de bases de datos
+*.backup
+*.dump
+*.bak
+respaldo
+respaldos/
+backups/
+
+# Dependencias
+node_modules/
+
+# Archivos temporales
+*.log
+*.tmp

@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="departamento">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <title>Calendario | Damas de Ruth</title>
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet"
+        href="../los-valientes-de-david/css/style.css">
+
+    <link rel="stylesheet"
+        href="../compartido/departamento.css">
+
+    <link rel="stylesheet"
+        href="../compartido/calendario.css">
+
+    <!-- PROTECCIÓN VISUAL -->
+
+    <style>
+        body:not(.edicion-autorizada) #visit-form,
+        body:not(.edicion-autorizada) #export-data,
+        body:not(.edicion-autorizada) [data-toggle],
+        body:not(.edicion-autorizada) [data-remove],
+        #new-cycle,
+        #import-data,
+        .file-label,
+        [data-move] {
+            display: none !important;
+        }
+    </style>
+
+    <!-- SUPABASE -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+        defer>
+    </script>
+
+    <script src="../../js/supabase-config.js" defer></script>
+
+    <!-- ARCHIVOS COMPARTIDOS -->
+
+    <script src="../compartido/config.js" defer></script>
+
+    <script src="../compartido/departamento.js" defer></script>
+
+    <script src="../compartido/permisos.js" defer></script>
+
+    <script src="../compartido/calendario.js" defer></script>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#contenido">
+        Saltar al contenido
+    </a>
+
+    <!-- ENCABEZADO -->
+
+    <header class="site-header">
+
+        <div class="identity">
+
+            <img
+                src="../../assets/logos/LOGO_DAMAS_RUTH.png"
+                class="brand-logo"
+                alt="Damas de Ruth"
+                data-logo
+            >
+
+            <div class="brand-title">
+
+                <span data-categoria>
+                    DEPARTAMENTO DE DAMAS
+                </span>
+
+                <strong data-nombre>
+                    DAMAS DE RUTH
+                </strong>
+
+                <small>
+                    TERRITORIO CENTRAL «MÉXICO»
+                </small>
+
+            </div>
+
+            <img
+                src="../los-valientes-de-david/images/LOGO_ESTRELLA.png"
+                class="brand-logo"
+                alt="Emblema territorial"
+                data-logo-territorial
+            >
+
+        </div>
+
+        <nav class="nav" aria-label="Navegación principal">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="iglesias.html">Iglesias</a>
+
+            <a href="#recorrido">Visitas</a>
+
+            <a href="calendario.html"
+                class="active"
+                aria-current="page">
+                Calendario
+            </a>
+
+            <a href="index.html#integrantes">
+                Integrantes
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main id="contenido">
+
+        <section class="subhero">
+
+            <p class="eyebrow">
+                PLANIFICACIÓN TERRITORIAL
+            </p>
+
+            <h1>Calendario.</h1>
+
+            <p>
+                Organiza las visitas, consulta las fechas
+                y conserva el historial de cada ciclo.
+            </p>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    ORGANIZACIÓN DE VISITAS
+                </p>
+
+                <h2>Tu planificación</h2>
+
+                <p id="storage-notice">
+                    Cargando información del departamento...
+                </p>
+
+            </div>
+
+            <!-- CICLOS -->
+
+            <div class="toolbar">
+
+                <label for="cycle-select">
+
+                    Ciclo de visitas
+
+                    <select id="cycle-select"></select>
+
+                </label>
+
+                <button
+                    id="new-cycle"
+                    class="button button-small"
+                    type="button"
+                    disabled>
+                    Crear nuevo ciclo
+                </button>
+
+                <button
+                    id="export-data"
+                    class="button button-small secondary"
+                    type="button">
+                    Exportar respaldo JSON
+                </button>
+
+                <label class="file-label">
+
+                    Importar respaldo JSON
+
+                    <input
+                        id="import-data"
+                        type="file"
+                        accept=".json,application/json"
+                        disabled
+                    >
+
+                </label>
+
+            </div>
+
+            <!-- ESTADÍSTICAS -->
+
+            <div class="stats" id="stats"></div>
+
+            <!-- CALENDARIO -->
+
+            <div class="calendar-layout">
+
+                <div class="calendar-shell">
+
+                    <div class="calendar-head">
+
+                        <button
+                            id="prev-month"
+                            type="button"
+                            aria-label="Mes anterior">
+                            ‹
+                        </button>
+
+                        <h3 id="month-title"></h3>
+
+                        <button
+                            id="next-month"
+                            type="button"
+                            aria-label="Mes siguiente">
+                            ›
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="calendar-grid"
+                        id="calendar-grid"
+                        aria-label="Calendario mensual">
+                    </div>
+
+                    <div class="legend">
+
+                        <span>● Visita programada</span>
+
+                        <span>Selecciona un día</span>
+
+                    </div>
+
+                </div>
+
+                <!-- PANEL LATERAL -->
+
+                <div class="day-panel">
+
+                    <h3 id="day-title">
+                        Selecciona un día
+                    </h3>
+
+                    <div id="day-events"></div>
+
+                    <!-- FORMULARIO DE EDICIÓN -->
+
+                    <form id="visit-form">
+
+                        <label>
+
+                            Congregación
+
+                            <select
+                                id="church-input"
+                                required>
+                            </select>
+
+                        </label>
+
+                        <label>
+
+                            Fecha
+
+                            <input
+                                id="date-input"
+                                type="date"
+                                required
+                            >
+
+                        </label>
+
+                        <label>
+
+                            Hora
+
+                            <input
+                                id="time-input"
+                                type="time"
+                            >
+
+                        </label>
+
+                        <button
+                            class="button"
+                            type="submit">
+                            Guardar fecha
+                        </button>
+
+                    </form>
+
+                    <p class="note">
+                        Las visitas pertenecen exclusivamente
+                        al departamento seleccionado.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RECORRIDO -->
+
+        <section class="section alt" id="recorrido">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    SEGUIMIENTO TERRITORIAL
+                </p>
+
+                <h2>Recorrido de visitas</h2>
+
+                <p>
+                    Consulta las congregaciones, sus fechas
+                    y el estado de cada visita.
+                </p>
+
+            </div>
+
+            <div
+                class="visit-list"
+                id="cycle-visits">
+            </div>
+
+            <p class="note">
+                Los ciclos anteriores permanecerán
+                disponibles en el historial.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        © <span id="year" data-year></span>
+
+        · <span data-nombre>Damas de Ruth</span>
+
+        · Territorio Central «México»
+
+    </footer>
+
+    <a
+        href="../../index.html"
+        class="btn-territorial"
+        data-portal>
+        ← Portal territorial
+    </a>
+
+</body>
+
+</html>

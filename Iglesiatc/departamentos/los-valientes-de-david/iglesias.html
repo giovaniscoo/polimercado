@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101b30" />
+    <meta
+      name="description"
+      content="Directorio y órdenes de culto de Los Valientes de David, Territorio Central México."
+    />
+    <title>Iglesias y orden de culto | Los Valientes de David</title>
+    <link rel="stylesheet" href="css/style.css?v=5" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+      defer
+    ></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="../compartido/permisos.js" defer></script>
+    <script src="js/iglesias.js?v=16" defer></script>
+    <script src="js/temas.js?v=1" defer></script>
+    <style>
+      .editor-top-actions,
+      .editor-actions {
+        display: flex;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .program-editor {
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        border: 1px solid #c6b477;
+        border-radius: 14px;
+        background: #fff;
+        color: #172238;
+      }
+      .program-editor[hidden] {
+        display: none !important;
+      }
+      .editor-item {
+        display: grid;
+        gap: 0.7rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e4e6ea;
+      }
+      .editor-item .search-input,
+      .editor-new .search-input {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .editor-actions .button {
+        min-width: 2.5rem;
+      }
+      .editor-new {
+        display: grid;
+        gap: 0.65rem;
+        margin-top: 1.5rem;
+        padding: 1rem;
+        border-radius: 12px;
+        background: #f5f6f8;
+      }
+      #editor-status {
+        min-height: 1.4em;
+        font-weight: 600;
+        margin-top: 1rem;
+      }
+      @media print {
+        #edit-program,
+        #program-editor {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="identity">
+        <img
+          src="images/LOGO_LVD.png"
+          alt="Logo Los Valientes de David"
+          class="brand-logo"
+        />
+        <div class="brand-title">
+          <span>DEPARTAMENTO DE JÓVENES</span
+          ><strong>LOS VALIENTES DE DAVID</strong
+          ><small>TERRITORIO CENTRAL «MÉXICO»</small>
+        </div>
+        <img
+          src="images/LOGO_ESTRELLA.png"
+          alt="Emblema de la estrella"
+          class="brand-logo"
+        />
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html#inicio">Inicio</a
+        ><a href="iglesias.html" class="active" aria-current="page">Iglesias</a
+        ><a href="index.html#visitas">Visitas</a
+        ><a href="index.html#calendario">Calendario</a
+        ><a href="index.html#integrantes">Integrantes</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <section class="subhero">
+        <p class="eyebrow">TERRITORIO CENTRAL «MÉXICO»</p>
+        <h1>Nuestras iglesias</h1>
+        <p>
+          Conoce las congregaciones y consulta el programa de participación de
+          cada servicio religioso.
+        </p>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">DIRECTORIO OFICIAL</p>
+          <h2>Casas de oración</h2>
+          <p>Selecciona una iglesia para conocer su orden de culto.</p>
+        </div>
+        <label class="search-label" for="buscar-iglesia"
+          >Buscar congregación</label
+        ><input
+          id="buscar-iglesia"
+          class="search-input"
+          type="search"
+          placeholder="Ej. Mazapil, Xalpa, Dios es Amor…"
+          autocomplete="off"
+        />
+        <p id="search-count" class="search-count" aria-live="polite"></p>
+        <div id="directory" class="cards"></div>
+        <p id="empty-result" class="empty-result" hidden>
+          No encontramos iglesias con ese nombre.
+        </p>
+      </section>
+      <section class="section alt" id="orden-culto">
+        <div class="section-heading">
+          <p class="eyebrow">PROGRAMA DE SERVICIO RELIGIOSO</p>
+          <h2>Orden de culto</h2>
+          <p>
+            Distribución inicial aprobada para el recorrido de las diez
+            iglesias.
+          </p>
+        </div>
+        <div class="program-panel">
+          <div class="program-top">
+            <div>
+              <p class="eyebrow">CONGREGACIÓN SELECCIONADA</p>
+              <h3 id="program-church">Selecciona una iglesia</h3>
+            </div>
+            <div class="editor-top-actions">
+              <button
+                id="edit-program"
+                class="button button-small"
+                type="button"
+              >
+                Editar orden de culto</button
+              ><button
+                id="print-program"
+                class="button button-small"
+                type="button"
+              >
+                Imprimir programa
+              </button>
+            </div>
+          </div>
+          <ol id="program-steps" class="program-steps"></ol>
+          <p class="program-note">
+            Los cambios guardados se comparten con todas las personas que
+            visiten esta página.
+          </p>
+          <section
+            id="program-editor"
+            class="program-editor"
+            hidden
+            aria-label="Editar orden de culto"
+          >
+            <h3>Administrar actividades</h3>
+            <p>
+              Edita cada actividad y pulsa «Guardar actividad». Los cambios se
+              guardan inmediatamente.
+            </p>
+            <div id="editor-rows"></div>
+            <div class="editor-new">
+              <h4>Agregar actividad</h4>
+              <label for="new-activity-name">Nombre de la actividad</label
+              ><input
+                id="new-activity-name"
+                class="search-input"
+                maxlength="160"
+                placeholder="Ej. Alabanza"
+                type="text"
+              /><label for="new-activity-person">Responsable</label
+              ><select id="new-activity-person" class="search-input"></select
+              ><button
+                id="add-activity"
+                class="button button-small"
+                type="button"
+              >
+                + Agregar actividad
+              </button>
+            </div>
+            <p id="editor-status" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer>
+      © <span id="year"></span> · Los Valientes de David · Territorio Central
+      «México»
+    </footer>
+  </body>
+</html>

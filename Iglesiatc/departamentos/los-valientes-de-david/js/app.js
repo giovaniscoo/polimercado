@@ -1,36 +1,47 @@
 
 "use strict";
 
-// Conexión a Supabase
+// CONFIGURACIÓN DEL DEPARTAMENTO
+
+const DEPARTAMENTO_ID = 1;
+
 const db = typeof supabaseClient !== "undefined"
   ? supabaseClient
   : null;
 
-// Elementos de la página
+
+// ELEMENTOS DE LA PÁGINA
+
 const churchList = document.querySelector("#church-list");
 const visitList = document.querySelector("#visit-list");
 const memberList = document.querySelector("#member-list");
 
-// Ciclo que actualmente mostramos en Inicio
-const cycleName = "Segunda mitad del semestre 2026";
 
-// Mostrar el nombre completo de una congregación
+// NOMBRE DE LA CONGREGACIÓN
+
 function churchName(church) {
+
   return church.ubicacion
     ? `${church.nombre} «${church.ubicacion}»`
     : church.nombre;
+
 }
 
-// Crear tarjetas de iglesias
+
+// MOSTRAR IGLESIAS
+
 function renderChurches(churches) {
+
   churchList.replaceChildren();
 
   churches.forEach((church, index) => {
+
     const card = document.createElement("article");
     card.className = "card";
 
     const number = document.createElement("span");
     number.className = "card-number";
+
     number.textContent =
       `CONGREGACIÓN ${String(index + 1).padStart(2, "0")}`;
 
@@ -40,7 +51,8 @@ function renderChurches(churches) {
     const link = document.createElement("a");
     link.className = "card-link";
 
-    const identifier = church.ubicacion || church.nombre;
+    const identifier =
+      church.ubicacion || church.nombre;
 
     link.href =
       `iglesias.html?iglesia=${encodeURIComponent(identifier)}`;
@@ -48,49 +60,80 @@ function renderChurches(churches) {
     link.textContent = "Ver orden de culto →";
 
     card.append(number, heading, link);
+
     churchList.append(card);
+
   });
+
 }
 
-// Crear tarjetas de integrantes
+
+// MOSTRAR INTEGRANTES
+
 function renderMembers(members) {
+
   memberList.replaceChildren();
 
+  if (!members.length) {
+
+    memberList.textContent =
+      "Todavía no hay integrantes registrados.";
+
+    return;
+
+  }
+
   members.forEach(member => {
+
     const card = document.createElement("article");
     card.className = "card";
 
     const label = document.createElement("span");
     label.className = "card-number";
-    label.textContent = member.cargo.toUpperCase();
+
+    label.textContent =
+      (member.cargo || "Integrante").toUpperCase();
 
     const heading = document.createElement("h3");
     heading.textContent = member.nombre;
 
     card.append(label, heading);
+
     memberList.append(card);
+
   });
+
 }
 
-// Mostrar únicamente las visitas pendientes
+
+// MOSTRAR VISITAS PENDIENTES
+
 function renderVisits(visits, churches) {
+
   visitList.replaceChildren();
 
   const pendingVisits = visits
     .filter(visit => visit.estado === "pending")
     .sort((a, b) => a.orden - b.orden);
 
-  if (pendingVisits.length === 0) {
+  if (!pendingVisits.length) {
+
     const message = document.createElement("p");
+
     message.className = "note";
-    message.textContent =
-      "¡Todas las visitas de este ciclo están completadas!";
+
+    message.textContent = visits.length
+      ? "¡Todas las visitas de este ciclo están completadas!"
+      : "Todavía no hay visitas programadas.";
 
     visitList.append(message);
+
     return;
+
   }
 
   pendingVisits.forEach((visit, index) => {
+
     const church = churches.find(
       item => item.id === visit.iglesia_id
     );
@@ -102,6 +145,7 @@ function renderVisits(visits, churches) {
 
     const number = document.createElement("span");
     number.className = "visit-index";
+
     number.textContent =
       String(index + 1).padStart(2, "0");
 
@@ -113,50 +157,74 @@ function renderVisits(visits, churches) {
     status.textContent = "Pendiente";
 
     row.append(number, title, status);
+
     visitList.append(row);
+
   });
+
 }
 
-// Comprobar los resultados de Supabase
+
+// VERIFICAR RESULTADOS DE SUPABASE
+
 function checkResult(result) {
+
   if (result.error) {
     throw result.error;
   }
 
   return result.data;
+
 }
 
-// Cargar la información compartida
+
+// CARGAR INFORMACIÓN DEL DEPARTAMENTO
+
 async function loadHome() {
+
   churchList.textContent = "Cargando iglesias...";
   memberList.textContent = "Cargando integrantes...";
   visitList.textContent = "Cargando visitas...";
 
   try {
+
     if (!db) {
+
       throw new Error(
         "No se pudo conectar con Supabase."
       );
+
     }
 
-    // Consultar iglesias, integrantes y ciclo
     const [
       churchesResult,
       membersResult,
       cyclesResult
     ] = await Promise.all([
+
+      // Iglesias compartidas por todo el territorio
+
       db.from("iglesias")
         .select("id,nombre,ubicacion")
         .order("id"),
 
+
+      // Integrantes exclusivos del departamento
+
       db.from("integrantes")
         .select("id,nombre,cargo")
+        .eq("departamento_id", DEPARTAMENTO_ID)
         .order("id"),
+
+
+      // Obtener el último ciclo registrado
 
       db.from("ciclos")
         .select("id,nombre")
-        .eq("nombre", cycleName)
+        .eq("departamento_id", DEPARTAMENTO_ID)
+        .order("id", { ascending: false })
         .limit(1)
+
     ]);
 
     const churches = checkResult(churchesResult);
@@ -166,17 +234,28 @@ async function loadHome() {
     renderChurches(churches);
     renderMembers(members);
 
+
+    // Comprobar si existe un ciclo
+
     if (!cycles.length) {
-      throw new Error(
-        "No se encontró el ciclo de visitas."
-      );
+
+      visitList.textContent =
+        "Todavía no hay un ciclo registrado.";
+
+      return;
+
     }
 
-    // Consultar visitas guardadas en Supabase
+    const cicloActual = cycles[0];
+
+
+    // Consultar visitas del departamento
+
     const visitsResult = await db
       .from("visitas_ciclo")
       .select("iglesia_id,orden,estado,fecha,hora")
-      .eq("ciclo_id", cycles[0].id)
+      .eq("departamento_id", DEPARTAMENTO_ID)
+      .eq("ciclo_id", cicloActual.id)
       .order("orden");
 
     const visits = checkResult(visitsResult);
@@ -184,6 +263,7 @@ async function loadHome() {
     renderVisits(visits, churches);
 
   } catch (error) {
+
     console.error("Error al cargar Inicio:", error);
 
     const message =
@@ -199,12 +279,23 @@ async function loadHome() {
     }
 
     visitList.textContent = message;
+
   }
+
 }
 
-// Año del pie de página
-document.querySelector("#year").textContent =
-  new Date().getFullYear();
 
-// Iniciar
+// AÑO DEL PIE DE PÁGINA
+
+const year = document.querySelector("#year");
+
+if (year) {
+
+  year.textContent = new Date().getFullYear();
+
+}
+
+
+// INICIAR
+
 loadHome();

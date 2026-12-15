@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101b30" />
+    <title>Calendario de visitas | Los Valientes de David</title>
+    <link rel="stylesheet" href="css/style.css?v=5" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+      defer
+    ></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="../compartido/permisos.js" defer></script>
+    <script src="js/calendario.js?v=4" defer></script>
+    <script src="js/temas.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="identity">
+        <img
+          src="images/LOGO_LVD.png"
+          alt="Emblema mundo y león"
+          class="brand-logo"
+        />
+        <div class="brand-title">
+          <span>DEPARTAMENTO DE JÓVENES</span
+          ><strong>LOS VALIENTES DE DAVID</strong
+          ><small>TERRITORIO CENTRAL «MÉXICO»</small>
+        </div>
+        <img
+          src="images/LOGO_ESTRELLA.png"
+          alt="Emblema de la estrella"
+          class="brand-logo"
+        />
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a><a href="iglesias.html">Iglesias</a
+        ><a href="calendario.html#recorrido">Visitas</a
+        ><a class="active" href="calendario.html">Calendario</a
+        ><a href="index.html#integrantes">Integrantes</a>
+      </nav>
+    </header>
+    <main id="contenido">
+      <section class="subhero">
+        <p class="eyebrow">PLANIFICACIÓN DEL TERRITORIO CENTRAL</p>
+        <h1>Calendario de visitas</h1>
+        <p>
+          Organiza los recorridos, consulta las fechas y conserva el historial
+          de los ciclos.
+        </p>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">CICLOS DE VISITAS</p>
+          <h2>Planificación del recorrido</h2>
+          <p id="storage-notice">
+            Calendario compartido: los cambios se guardan en Supabase y se
+            sincronizan al abrir o actualizar la página desde cualquier
+            dispositivo.
+          </p>
+        </div>
+        <div class="toolbar">
+          <label for="cycle-select"
+            >Ciclo activo
+            <select id="cycle-select"></select></label
+          ><button id="new-cycle" class="button button-small" type="button">
+            Crear nuevo ciclo</button
+          ><button
+            id="export-data"
+            class="button button-small secondary"
+            type="button"
+          >
+            Exportar respaldo JSON</button
+          ><label class="file-label"
+            >Importar respaldo JSON
+            <input type="file" id="import-data" accept=".json,application/json"
+          /></label>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="calendar-layout">
+          <div class="calendar-shell">
+            <div class="calendar-head">
+              <button id="prev-month" type="button" aria-label="Mes anterior">
+                ‹
+              </button>
+              <h3 id="month-title"></h3>
+              <button id="next-month" type="button" aria-label="Mes siguiente">
+                ›
+              </button>
+            </div>
+            <div
+              class="calendar-grid"
+              id="calendar-grid"
+              aria-label="Calendario mensual"
+            ></div>
+            <div class="legend">
+              <span>● Fecha programada</span
+              ><span>Selecciona un día para agendar</span>
+            </div>
+          </div>
+          <div class="day-panel">
+            <h3 id="day-title">Selecciona un día</h3>
+            <div id="day-events"></div>
+            <form id="visit-form">
+              <label
+                >Congregación<select id="church-input" required></select></label
+              ><label>Fecha<input type="date" id="date-input" required /></label
+              ><label>Hora<input type="time" id="time-input" /></label
+              ><button class="button" type="submit">Guardar fecha</button>
+            </form>
+            <p class="note">
+              La fecha se asocia a la congregación en el ciclo seleccionado. No
+              se inventan fechas para las visitas anteriores.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section alt" id="recorrido">
+        <div class="section-heading">
+          <p class="eyebrow">SEGUIMIENTO</p>
+          <h2>Orden y estado de visitas</h2>
+          <p>
+            Usa las flechas para cambiar el orden. Marca cada visita como
+            pendiente o completada.
+          </p>
+        </div>
+        <div class="visit-list" id="cycle-visits"></div>
+        <p class="note">
+          Al crear un ciclo nuevo se conservan las diez congregaciones, todas
+          pendientes y sin fechas. El ciclo anterior permanece disponible en el
+          historial.
+        </p>
+      </section>
+    </main>
+    <footer>
+      © <span id="year"></span> · Los Valientes de David · Territorio Central
+      «México»
+    </footer>
+  </body>
+</html>

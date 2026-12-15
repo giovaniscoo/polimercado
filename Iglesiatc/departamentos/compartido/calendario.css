@@ -1,0 +1,819 @@
+
+/* =========================================
+   DIRECTORIO TERRITORIAL DE IGLESIAS
+   Diseño inspirado en Apple
+========================================= */
+
+html[data-theme="departamento"] {
+
+    --ig-accent: var(--color-principal, #2867c9);
+    --ig-secondary: var(--color-secundario, #142341);
+    --ig-background: #f5f5f7;
+    --ig-surface: #ffffff;
+    --ig-text: #1d1d1f;
+    --ig-muted: #86868b;
+    --ig-border: #e5e5ea;
+    --ig-radius: 24px;
+
+}
+
+/* ESTILOS GENERALES */
+
+html[data-theme="departamento"] body {
+    background: var(--ig-background);
+    -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme="departamento"] main,
+html[data-theme="departamento"] main h1,
+html[data-theme="departamento"] main h2,
+html[data-theme="departamento"] main h3,
+html[data-theme="departamento"] main h4,
+html[data-theme="departamento"] main button,
+html[data-theme="departamento"] main input,
+html[data-theme="departamento"] main select {
+
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", Arial, sans-serif !important;
+
+}
+
+html[data-theme="departamento"] main h1,
+html[data-theme="departamento"] main h2,
+html[data-theme="departamento"] main h3 {
+
+    font-weight: 650 !important;
+    letter-spacing: -1px;
+
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ENCABEZADO */
+
+html[data-theme="departamento"] .subhero {
+
+    background: var(--ig-background) !important;
+    color: var(--ig-text) !important;
+    text-align: left;
+    padding: 65px max(5%, calc((100% - 1280px) / 2)) 30px;
+    border: none;
+
+}
+
+html[data-theme="departamento"] .subhero h1 {
+
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.1;
+    letter-spacing: -2.5px;
+    margin: 15px 0;
+    color: var(--ig-text) !important;
+
+}
+
+html[data-theme="departamento"] .subhero p {
+
+    color: var(--ig-muted);
+    line-height: 1.6;
+
+}
+
+html[data-theme="departamento"] main .eyebrow {
+
+    color: var(--ig-accent) !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+}
+
+/* SECCIONES */
+
+html[data-theme="departamento"] main .section,
+html[data-theme="departamento"] main .section.alt {
+
+    max-width: 1280px;
+    margin: auto;
+    padding: 35px 24px 55px;
+    background: transparent !important;
+
+}
+
+.section-heading h2 {
+
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--ig-text);
+
+}
+
+.section-heading p {
+
+    color: var(--ig-muted);
+    line-height: 1.6;
+
+}
+
+/* BUSCADOR Y SELECTOR DE CICLOS */
+
+.directory-toolbar {
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    padding: 22px;
+    background: var(--ig-surface);
+    border: 1px solid var(--ig-border);
+    border-radius: var(--ig-radius);
+    margin: 25px 0;
+
+}
+
+.search-container,
+.cycle-container {
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+
+}
+
+.directory-toolbar label {
+
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--ig-muted);
+
+}
+
+html[data-theme="departamento"] .directory-toolbar input,
+html[data-theme="departamento"] .directory-toolbar select {
+
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: 1px solid var(--ig-border) !important;
+    border-radius: 12px !important;
+    background: #f5f5f7 !important;
+    color: var(--ig-text);
+    font-size: 14px;
+    box-sizing: border-box;
+
+}
+
+.directory-toolbar input:focus,
+.directory-toolbar select:focus {
+
+    outline: 2px solid var(--ig-accent);
+    outline-offset: 2px;
+
+}
+
+.search-count {
+
+    color: var(--ig-muted);
+    font-size: 13px;
+    margin: 18px 0;
+
+}
+
+/* DIRECTORIO DE CONGREGACIONES */
+
+html[data-theme="departamento"] #directory {
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+}
+
+html[data-theme="departamento"] #directory .card,
+html[data-theme="departamento"] #directory .church-card {
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    min-height: 190px;
+    padding: 26px;
+    background: var(--ig-surface) !important;
+    border: 1px solid var(--ig-border) !important;
+    border-radius: var(--ig-radius) !important;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .025);
+    text-align: left;
+    color: var(--ig-text);
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+
+}
+
+html[data-theme="departamento"] #directory .card:hover,
+html[data-theme="departamento"] #directory .church-card:hover {
+
+    transform: translateY(-5px);
+    border-color: var(--ig-accent) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .07);
+
+}
+
+/* ICONO DE IGLESIA */
+
+.church-icon {
+
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+
+    background: color-mix(
+        in srgb,
+        var(--ig-accent) 10%,
+        white
+    );
+
+    color: var(--ig-accent);
+
+}
+
+.church-icon svg {
+
+    width: 25px;
+    height: 25px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    fill: none;
+
+}
+
+/* INFORMACIÓN DE LA CONGREGACIÓN */
+
+html[data-theme="departamento"] #directory .card-number {
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 650;
+    color: var(--ig-accent) !important;
+
+}
+
+html[data-theme="departamento"] #directory h3 {
+
+    margin: 0;
+    font-size: 23px;
+    line-height: 1.3;
+    color: var(--ig-text) !important;
+
+}
+
+html[data-theme="departamento"] #directory p {
+
+    color: var(--ig-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+
+}
+
+.church-link {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 15px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ig-accent);
+
+}
+
+/* CONGREGACIÓN SELECCIONADA */
+
+html[data-theme="departamento"] #directory .selected,
+html[data-theme="departamento"] #directory .active {
+
+    border-color: var(--ig-accent) !important;
+
+    background: color-mix(
+        in srgb,
+        var(--ig-accent) 4%,
+        white
+    ) !important;
+
+}
+
+/* PANEL DEL ORDEN DE CULTO */
+
+html[data-theme="departamento"] .program-panel {
+
+    padding: 35px;
+    background: var(--ig-surface) !important;
+    color: var(--ig-text);
+    border: 1px solid var(--ig-border) !important;
+    border-radius: var(--ig-radius) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .035);
+
+}
+
+.program-top {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ig-border);
+
+}
+
+html[data-theme="departamento"] #program-church {
+
+    font-size: clamp(24px, 4vw, 34px);
+    margin: 10px 0;
+    color: var(--ig-text) !important;
+
+}
+
+#program-cycle {
+
+    color: var(--ig-muted);
+    font-size: 13px;
+
+}
+
+.editor-top-actions,
+.editor-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+}
+
+/* LISTADO DE ACTIVIDADES */
+
+html[data-theme="departamento"] .program-steps {
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    margin: 20px 0;
+    list-style: none;
+
+}
+
+html[data-theme="departamento"] .program-steps li {
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 8px;
+    margin: 0;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--ig-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none;
+
+}
+
+.program-number,
+.step-number {
+
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 13px;
+
+    background: color-mix(
+        in srgb,
+        var(--ig-accent) 10%,
+        white
+    );
+
+    color: var(--ig-accent);
+    font-size: 14px;
+    font-weight: 650;
+
+}
+
+.program-info {
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+
+}
+
+.program-info strong {
+
+    color: var(--ig-text);
+    font-size: 16px;
+    font-weight: 600;
+
+}
+
+.program-info small {
+
+    color: var(--ig-muted);
+    font-size: 13px;
+
+}
+
+.program-note {
+
+    color: var(--ig-muted);
+    font-size: 12px;
+    line-height: 1.6;
+
+}
+
+/* BOTONES */
+
+html[data-theme="departamento"] main .button {
+
+    background: var(--ig-accent) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity .2s, transform .2s;
+
+}
+
+html[data-theme="departamento"] main .button.secondary {
+
+    background: #f2f2f7 !important;
+    color: var(--ig-text) !important;
+
+}
+
+main .button:hover {
+
+    opacity: .85;
+
+}
+
+main .button:active {
+
+    transform: scale(.97);
+
+}
+
+main button:disabled {
+
+    opacity: .4;
+    cursor: not-allowed;
+
+}
+
+/* EDITOR DE ACTIVIDADES */
+
+html[data-theme="departamento"] .program-editor {
+
+    margin-top: 30px;
+    padding: 25px;
+    background: #f5f5f7 !important;
+    border: 1px solid var(--ig-border) !important;
+    border-radius: 20px !important;
+
+}
+
+.program-editor h3 {
+
+    margin-top: 0;
+    font-size: 24px;
+    color: var(--ig-text);
+
+}
+
+.program-editor p {
+
+    color: var(--ig-muted);
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.editor-item {
+
+    display: grid;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--ig-border);
+
+}
+
+.editor-item label,
+.editor-new label {
+
+    font-size: 13px;
+    color: var(--ig-muted);
+    font-weight: 550;
+
+}
+
+html[data-theme="departamento"] .program-editor input,
+html[data-theme="departamento"] .program-editor select {
+
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 13px;
+    background: #ffffff !important;
+    border: 1px solid var(--ig-border) !important;
+    border-radius: 12px !important;
+    font-size: 14px;
+    color: var(--ig-text);
+    box-sizing: border-box;
+
+}
+
+.program-editor input:focus,
+.program-editor select:focus {
+
+    outline: 2px solid var(--ig-accent);
+    outline-offset: 2px;
+
+}
+
+.editor-new {
+
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid var(--ig-border);
+    border-radius: 18px;
+
+}
+
+.editor-new h4 {
+
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--ig-text);
+
+}
+
+#editor-status {
+
+    min-height: 20px;
+    margin-top: 15px;
+    color: var(--ig-accent);
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+html[data-theme="departamento"] .button.danger {
+
+    background: #fff0f0 !important;
+    color: #d70015 !important;
+
+}
+
+/* ESTADOS VACÍOS */
+
+.empty-result,
+.program-empty {
+
+    padding: 30px;
+    text-align: center;
+    color: var(--ig-muted);
+    font-size: 14px;
+    line-height: 1.6;
+
+}
+
+/* ANIMACIONES */
+
+#directory .card,
+#directory .church-card {
+
+    animation: church-appear .45s ease both;
+
+}
+
+@keyframes church-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* IPAD */
+
+@media (max-width: 1000px) {
+
+    html[data-theme="departamento"] #directory {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .directory-toolbar {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    html[data-theme="departamento"] .subhero {
+
+        padding: 35px 18px 20px;
+
+    }
+
+    html[data-theme="departamento"] .subhero h1 {
+
+        font-size: 38px;
+        letter-spacing: -1.5px;
+
+    }
+
+    html[data-theme="departamento"] main .section,
+    html[data-theme="departamento"] main .section.alt {
+
+        padding: 25px 15px 40px;
+
+    }
+
+    html[data-theme="departamento"] #directory {
+
+        grid-template-columns: 1fr;
+        gap: 14px;
+
+    }
+
+    html[data-theme="departamento"] #directory .card,
+    html[data-theme="departamento"] #directory .church-card {
+
+        min-height: 165px;
+        padding: 22px;
+
+    }
+
+    .directory-toolbar {
+
+        padding: 16px;
+
+    }
+
+    html[data-theme="departamento"] .program-panel {
+
+        padding: 20px;
+
+    }
+
+    html[data-theme="departamento"] .program-editor {
+
+        padding: 16px;
+
+    }
+
+    .editor-new {
+
+        padding: 15px;
+
+    }
+
+    .editor-top-actions {
+
+        width: 100%;
+
+    }
+
+    .editor-top-actions button {
+
+        flex: 1;
+
+    }
+
+}
+
+/* ACCESIBILIDAD */
+
+button:focus-visible,
+a:focus-visible {
+
+    outline: 2px solid var(--ig-accent);
+    outline-offset: 3px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #directory .card,
+    #directory .church-card {
+
+        animation: none;
+        transition: none;
+
+    }
+
+}
+
+/* IMPRESIÓN DEL ORDEN DE CULTO */
+
+@media print {
+
+    body {
+
+        background: white !important;
+
+    }
+
+    .site-header,
+    .subhero,
+    #directorio,
+    #program-editor,
+    .editor-top-actions,
+    .program-note,
+    [data-portal],
+    .skip,
+    footer {
+
+        display: none !important;
+
+    }
+
+    html[data-theme="departamento"] #orden-culto {
+
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+
+    }
+
+    html[data-theme="departamento"] .program-panel {
+
+        border: none !important;
+        box-shadow: none !important;
+        padding: 10px;
+
+    }
+
+    .program-steps li {
+
+        break-inside: avoid;
+
+    }
+
+    #program-church {
+
+        color: #000000 !important;
+
+    }
+
+}
+#orden-culto {
+    scroll-margin-top: 110px;
+}
+
+@media print {
+
+    .sesion-territorial,
+    .btn-territorial,
+    .portal-back {
+        display: none !important;
+    }
+
+}

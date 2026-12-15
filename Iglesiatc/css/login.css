@@ -1,0 +1,331 @@
+
+:root {
+    --navy: #142341;
+    --blue: #2867C9;
+    --white: #FFFFFF;
+    --background: #F5F5F7;
+    --muted: #86868B;
+    --border: #D2D2D7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+        "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background: var(--background);
+    color: var(--navy);
+    -webkit-font-smoothing: antialiased;
+}
+
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* PRESENTACIÓN TERRITORIAL */
+
+.login-presentation {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px;
+    overflow: hidden;
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 20%,
+            #2867C9 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #142341,
+            #070F20
+        );
+}
+
+.territorial-logo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 40px;
+    filter: drop-shadow(
+        0 10px 35px rgba(0, 0, 0, 0.25)
+    );
+    animation: aparecer 1s ease both;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #A9C8F3;
+    margin-bottom: 24px;
+    animation: aparecer 1s 0.15s ease both;
+}
+
+.login-presentation h1 {
+    font-size: clamp(42px, 5vw, 76px);
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1.05;
+    margin-bottom: 25px;
+    animation: aparecer 1s 0.3s ease both;
+}
+
+.login-presentation p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #D1D9E8;
+    max-width: 380px;
+    animation: aparecer 1s 0.45s ease both;
+}
+
+/* PANEL DE ACCESO */
+
+.login-panel {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 35px 90px;
+    background: var(--background);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px;
+    border-radius: 28px;
+    background: white;
+    box-shadow: 0 15px 60px rgba(20, 35, 65, 0.08);
+    animation: aparecer 0.8s ease both;
+}
+
+.access-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 20px;
+}
+
+.login-card h2 {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+}
+
+.login-description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 35px;
+}
+
+/* FORMULARIO */
+
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #FAFAFC;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.input-group input:focus {
+    background: white;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(40, 103, 201, 0.12);
+}
+
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 85px;
+}
+
+#toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.login-button {
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 14px;
+    background: var(--blue);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.login-button:hover {
+    background: #1D55B0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(40, 103, 201, 0.25);
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* MENSAJES */
+
+#login-message {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    color: #C62828;
+}
+
+#login-message:empty {
+    display: none;
+}
+
+#login-message.success {
+    color: #218739;
+}
+
+/* REGRESAR AL PORTAL */
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 28px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--blue);
+}
+
+.login-panel footer {
+    position: absolute;
+    bottom: 25px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 800px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-presentation {
+        min-height: 340px;
+        padding: 40px 25px;
+    }
+
+    .territorial-logo {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 20px;
+    }
+
+    .login-presentation h1 {
+        font-size: 40px;
+        letter-spacing: -2px;
+    }
+
+    .login-presentation p {
+        font-size: 14px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .login-panel {
+        padding: 30px 20px 80px;
+    }
+
+    .login-card {
+        padding: 30px 25px;
+        border-radius: 24px;
+    }
+
+    .login-card h2 {
+        font-size: 36px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

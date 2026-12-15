@@ -1,0 +1,243 @@
+
+<!doctype html>
+<html lang="es" data-theme="departamento">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Portal departamental del Territorio Central México">
+
+    <title>Territorio Central México</title>
+
+    <!-- Estilos -->
+
+    <link rel="stylesheet"
+          href="../los-valientes-de-david/css/style.css">
+
+    <link rel="stylesheet"
+          href="../compartido/departamento.css">
+
+    <!-- Configuración y funciones compartidas -->
+
+    <script src="../compartido/config.js" defer></script>
+
+    <script src="../compartido/departamento.js" defer></script>
+
+</head>
+
+<body>
+
+    <a class="skip" href="#contenido">
+        Saltar al contenido
+    </a>
+
+    <!-- ENCABEZADO -->
+
+    <header class="site-header">
+
+        <div class="identity">
+
+            <img class="brand-logo"
+                 data-logo
+                 alt="Logotipo del departamento">
+
+            <div class="brand-title">
+
+                <span data-categoria></span>
+
+                <strong data-nombre></strong>
+
+                <small>
+                    TERRITORIO CENTRAL «MÉXICO»
+                </small>
+
+            </div>
+
+            <img class="brand-logo"
+                 data-logo-territorial
+                 alt="Emblema territorial">
+
+        </div>
+
+        <nav class="nav" aria-label="Navegación principal">
+
+            <a href="#inicio" class="active">Inicio</a>
+
+            <a href="#iglesias">Iglesias</a>
+
+            <a href="#visitas">Visitas</a>
+
+            <a href="#calendario">Calendario</a>
+
+            <a href="#integrantes">Integrantes</a>
+
+        </nav>
+
+    </header>
+
+    <main id="contenido">
+
+        <!-- INICIO -->
+
+        <section id="inicio" class="hero">
+
+            <div class="hero-inner">
+
+                <p class="eyebrow" data-lema></p>
+
+                <h1 data-mensaje></h1>
+
+                <p data-bienvenida></p>
+
+                <a class="button" href="#iglesias">
+                    Conocer las iglesias →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- IGLESIAS -->
+
+        <section id="iglesias"
+                 class="section revelar">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    NUESTRO TERRITORIO
+                </p>
+
+                <h2>Iglesias</h2>
+
+                <p>
+                    Congregaciones que forman parte
+                    de nuestro territorio.
+                </p>
+
+            </div>
+
+            <div id="church-list" class="cards"></div>
+
+            <p class="note">
+                Directorio pendiente de integración.
+            </p>
+
+        </section>
+
+        <!-- VISITAS -->
+
+        <section id="visitas"
+                 class="section alt revelar">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    NUESTRO RECORRIDO
+                </p>
+
+                <h2>Visitas territoriales</h2>
+
+                <p>
+                    Consulta las visitas programadas
+                    del departamento.
+                </p>
+
+            </div>
+
+            <div id="visit-list"
+                 class="visit-list"></div>
+
+            <p class="note">
+                Información pendiente de integración.
+            </p>
+
+        </section>
+
+        <!-- CALENDARIO -->
+
+        <section id="calendario"
+                 class="section revelar">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    PLANIFICACIÓN
+                </p>
+
+                <h2>Calendario</h2>
+
+                <p>
+                    Actividades, reuniones y visitas
+                    del departamento.
+                </p>
+
+            </div>
+
+            <div class="coming">
+
+                <span aria-hidden="true">◷</span>
+
+                <p>
+                    Calendario pendiente de integración.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- INTEGRANTES -->
+
+        <section id="integrantes"
+                 class="section alt revelar">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">
+                    NUESTRO EQUIPO
+                </p>
+
+                <h2>Integrantes del departamento</h2>
+
+            </div>
+
+            <div id="member-list" class="cards"></div>
+
+            <p class="note">
+                Directorio pendiente de integración.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        © <span data-year></span>
+
+        · <span data-nombre></span>
+
+        · Territorio Central «México»
+
+    </footer>
+
+    <!-- REGRESAR AL PORTAL -->
+
+    <a href="../../index.html"
+       class="btn-territorial"
+       data-portal>
+
+        ← Portal territorial
+
+    </a>
+
+</body>
+
+</html>
